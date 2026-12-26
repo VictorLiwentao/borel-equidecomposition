@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper. BibTeX entries are provided in citation.bib."
+title: "Borel equidecomposition in Euclidean dimension three and higher"
+authors:
+  - family-names: Li
+    given-names: Wentao
+  - name: "ChatGPT (OpenAI)"
+repository-code: "https://github.com/VictorLiwentao/borel-equidecomposition"
+license: Apache-2.0
+abstract: "The manuscripts address Borel equidecomposition by rigid motions in Euclidean dimension at least three and its extension to five geometric actions."
+keywords:
+  - Borel equidecomposition
+  - descriptive set theory
+  - geometric measure theory
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Li
+      given-names: Wentao
+    - name: "ChatGPT (OpenAI)"
+  title: "Borel equidecomposition in Euclidean dimension three and higher"
+  year: 2026
+  date-released: 2026-12-25
+  url: "https://github.com/VictorLiwentao/borel-equidecomposition/blob/main/euclidean/paper.pdf"
+  notes: "Research manuscript."

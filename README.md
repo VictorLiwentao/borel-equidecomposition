@@ -2,9 +2,9 @@
 
 **Wentao Li and ChatGPT (OpenAI)** · First draft December 25, 2026 · Revised December 26, 2026
 
-[**Read the paper**](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Proof guide](paper/README.md) · [BibTeX](citation.bib) · [Earlier drafts](#version-history)
+[**Read the paper**](paper/paper.pdf) · [Lean theorem](BorelEquidecomposition/AllDimensions.lean#L52) · [LaTeX](paper/paper.tex) · [Proof guide](paper/README.md) · [BibTeX](citation.bib) · [Earlier drafts](#version-history)
 
-Two bounded Borel sets of equal volume in Euclidean dimension $d\ge3$ are equidecomposable by finitely many rotations and translations if both sets have nonempty interior. The proposed proof gives Borel pieces covering every point, even when the boundaries have positive volume.
+Two bounded Borel sets of equal volume in Euclidean dimension $d\ge3$ are equidecomposable by finitely many rotations and translations if both sets have nonempty interior. The Borel pieces cover every point, even when the boundaries have positive volume.
 
 The main difficulty is that an almost-everywhere matching can leave uncountably many points on one side and none on the other. The [opening example](paper/paper.pdf#page=1) shows how three translations repair one such matching. Sections 2–4 give the proof for general sets satisfying the hypotheses of Theorem 1.1.
 
@@ -24,7 +24,11 @@ A measurable matching leaves two null sets that can have different cardinalities
 
 ## Verification
 
-**Lean 4 formalization in progress.** The [three-dimensional statement](BorelEquidecomposition/Bridges.lean#L30) still requires two analytic inputs. The [measurable matching proof](BorelEquidecomposition/Matching.lean#L21) and the [repair of null sets](BorelEquidecomposition/Repair.lean#L123) are formalized. See the [verification guide](VERIFICATION.md) for the exact scope and [Lean's output](verification/audit.log#L74) for the hypotheses.
+**Lean 4 verifies both parts of Theorem 1.1 for every $d\ge3$.** The [original three-dimensional question](BorelEquidecomposition/Explicit.lean#L49) is stated using only Mathlib definitions. The [all-dimensions theorem](BorelEquidecomposition/AllDimensions.lean#L52) also gives a common finite list of motions for fixed outer and inner radii.
+
+The proof includes the [spectral gap on the two-sphere](SPECTRAL-GAP.md), [displacement and expansion in three dimensions](BorelEquidecomposition/SpectralGap.lean), [induction on dimension](BorelEquidecomposition/AllDimensions.lean), [measurable matching](BorelEquidecomposition/Matching.lean#L21) and [repair of the null sets](BorelEquidecomposition/Repair.lean#L123). The Euclidean versions of Theorems A and B are also verified. The four other geometric actions remain outside the formalization.
+
+[Verification guide](VERIFICATION.md) · [Statements and axiom audit](verification/audit.log) · [Kernel replay](verification/replay.log) · [Nanoda check](verification/nanoda.log)
 
 ```sh
 lake exe cache get

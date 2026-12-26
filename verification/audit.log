@@ -148,3 +148,143 @@ BorelEquidecomposition.Euclidean.of_measurable_partition {d : ℕ} (hd : 3 ≤ d
 'BorelEquidecomposition.Euclidean.classification_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorelEquidecomposition.Euclidean.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorelEquidecomposition.Euclidean.of_measurable_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def BorelEquidecomposition.Rn : ℕ → Type :=
+fun d => EuclideanSpace ℝ (Fin d)
+def BorelEquidecomposition.UniformConclusion.{u_1, u_2} : (G : Type u_1) →
+  {X : Type u_2} →
+    [inst : Group G] →
+      [MulAction G X] → [inst : MeasurableSpace X] → [MetricSpace X] → MeasureTheory.Measure X → Prop :=
+fun G {X} [Group G] [MulAction G X] [MeasurableSpace X] [MetricSpace X] μ =>
+  ∀ (P : Set X) (T : Finset G),
+    IsCompact P →
+      (interior P).Nonempty →
+        ∃ W,
+          ∀ (A B : Set X),
+            MeasurableSet A →
+              MeasurableSet B → A ⊆ P → B ⊆ P → P ⊆ motions T A → P ⊆ motions T B → μ A = μ B → Partition W A B
+def BorelEquidecomposition.Angular.σ : MeasureTheory.ProbabilityMeasure Angular.Ω :=
+⟨(MeasureTheory.volume.toSphere Set.univ)⁻¹ • MeasureTheory.volume.toSphere, Angular.σ._proof_5⟩
+@[reducible] def BorelEquidecomposition.Angular.Rot : Type :=
+↥(MulAction.stabilizer (Direct 3) 0)
+def BorelEquidecomposition.Angular.shell : Set Angular.E :=
+(fun x => ‖x‖) ⁻¹' Angular.band
+def BorelEquidecomposition.Angular.band : Set ℝ :=
+Set.Icc 1 (3 / 2)
+def BorelEquidecomposition.Angular.EnergyGap : Finset Angular.Rot → ℝ → Prop :=
+fun Q κ =>
+  ∀ (f : Angular.Ω → ℝ),
+    Measurable f →
+      MeasureTheory.MemLp f 2 ↑Angular.σ →
+        κ ^ 2 * ∫ (x : Angular.Ω), (f x - ∫ (y : Angular.Ω), f y ∂↑Angular.σ) ^ 2 ∂↑Angular.σ ≤
+          ∑ g ∈ Q, ∫ (x : Angular.Ω), (f x - f (g • x)) ^ 2 ∂↑Angular.σ
+def BorelEquidecomposition.Angular.SphereGap : Prop :=
+∃ Q, Q.Nonempty ∧ ∃ κ, 0 < κ ∧ Angular.EnergyGap Q κ
+BorelEquidecomposition.Angular.Harmonic.energy_gap : ∃ Q, Angular.EnergyGap Q (1 / 100)
+BorelEquidecomposition.Angular.sphere_gap : Angular.SphereGap
+BorelEquidecomposition.Euclidean.displacement_gap : FixedGap (Direct 3) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.expanding_shell : DomainExpansion (Direct 3) MeasureTheory.volume Angular.shell
+BorelEquidecomposition.Euclidean.expansion_three : ExpansionPrinciple (Direct 3) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.uniform_three : UniformConclusion (Direct 3) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.classification_three {A B : Set (Rn 3)} (ha : MeasurableSet A) (hb : MeasurableSet B)
+  (da : Domain (Direct 3) A) :
+  (∃ W, Partition W A B) ↔ Domain (Direct 3) B ∧ MeasureTheory.volume A = MeasureTheory.volume B
+BorelEquidecomposition.Euclidean.uniform_borel_equidecomposition (R ρ : ℝ) (hρ : 0 < ρ) :
+  ∃ W,
+    ∀ (A B : Set (Rn 3)),
+      MeasurableSet A →
+        MeasurableSet B →
+          A ⊆ Metric.closedBall 0 R →
+            B ⊆ Metric.closedBall 0 R →
+              (∃ a, Metric.ball a ρ ⊆ A) →
+                (∃ b, Metric.ball b ρ ⊆ B) → MeasureTheory.volume A = MeasureTheory.volume B → Partition W A B
+BorelEquidecomposition.Euclidean.borel_equidecomposition (A B : Set (Rn 3)) (ha : MeasurableSet A)
+  (hb : MeasurableSet B) (ba : Bornology.IsBounded A) (bb : Bornology.IsBounded B) (oa : (interior A).Nonempty)
+  (ob : (interior B).Nonempty) (eq : MeasureTheory.volume A = MeasureTheory.volume B) : ∃ W, Partition W A B
+'BorelEquidecomposition.Angular.Free.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Free.card_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.spinProb_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.finrank_H_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.Frame.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.diag_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.eigenframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.high_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.Frame.rank_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.Frame.bad_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.four_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.eventual_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.low_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.LayerGap.energyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.Harmonic.energy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.sphere_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.zonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.radial_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.three_averages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.angular_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Angular.lift_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.displacement_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.expanding_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.expansion_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.uniform_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.classification_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.uniform_borel_equidecomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BorelEquidecomposition.Euclidean.borel_equidecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelEquidecomposition.Euclidean.borel_equidecomposition_explicit (A B : Set (EuclideanSpace ℝ (Fin 3)))
+  (ha : MeasurableSet A) (hb : MeasurableSet B) (ba : Bornology.IsBounded A) (bb : Bornology.IsBounded B)
+  (oa : (interior A).Nonempty) (ob : (interior B).Nonempty) (eq : MeasureTheory.volume A = MeasureTheory.volume B) :
+  ∃ n P g,
+    (∀ (i : Fin n),
+        (P i).Nonempty ∧ MeasurableSet (P i) ∧ LinearEquiv.det (g i).linear = 1 ∧ MeasurableSet (⇑(g i) '' P i)) ∧
+      (∀ (i j : Fin n), i ≠ j → Disjoint (P i) (P j)) ∧
+        ⋃ i, P i = A ∧ (∀ (i j : Fin n), i ≠ j → Disjoint (⇑(g i) '' P i) (⇑(g j) '' P j)) ∧ ⋃ i, ⇑(g i) '' P i = B
+BorelEquidecomposition.Euclidean.gap_succ (d : ℕ) [NeZero d] (h : FixedGap (Direct d) MeasureTheory.volume) :
+  FixedGap (Direct (d + 1)) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.expansion_succ (d : ℕ) [NeZero d]
+  (h : ExpansionPrinciple (Direct d) MeasureTheory.volume) : ExpansionPrinciple (Direct (d + 1)) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.singular_gap {d : ℕ} (hd : 3 ≤ d) : FixedGap (Direct d) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.compact_expansion {d : ℕ} (hd : 3 ≤ d) :
+  ExpansionPrinciple (Direct d) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.absorption {d : ℕ} (hd : 3 ≤ d) : AbsorptionPrinciple (Direct d) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.uniform {d : ℕ} (hd : 3 ≤ d) : UniformConclusion (Direct d) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.classification {d : ℕ} (hd : 3 ≤ d) {A B : Set (Rn d)} (ha : MeasurableSet A)
+  (hb : MeasurableSet B) (da : Domain (Direct d) A) :
+  (∃ W, Partition W A B) ↔ Domain (Direct d) B ∧ MeasureTheory.volume A = MeasureTheory.volume B
+BorelEquidecomposition.Euclidean.equidecomposition {d : ℕ} (hd : 3 ≤ d) :
+  (∀ (A B : Set (Rn d)),
+      MeasurableSet A →
+        MeasurableSet B →
+          Bornology.IsBounded A →
+            Bornology.IsBounded B →
+              (interior A).Nonempty →
+                (interior B).Nonempty → MeasureTheory.volume A = MeasureTheory.volume B → ∃ W, Partition W A B) ∧
+    ∀ (R ρ : ℝ),
+      0 < ρ →
+        ∃ W,
+          ∀ (A B : Set (Rn d)),
+            MeasurableSet A →
+              MeasurableSet B →
+                A ⊆ Metric.closedBall 0 R →
+                  B ⊆ Metric.closedBall 0 R →
+                    (∃ a, Metric.ball a ρ ⊆ A) →
+                      (∃ b, Metric.ball b ρ ⊆ B) → MeasureTheory.volume A = MeasureTheory.volume B → Partition W A B
+'BorelEquidecomposition.Euclidean.borel_equidecomposition_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BorelEquidecomposition.Euclidean.split_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.split_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.independent_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.approx_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.growth_of_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.expansion_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.ProductGap.field_forces_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.ProductGap.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.gap_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.singular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.compact_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.equidecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

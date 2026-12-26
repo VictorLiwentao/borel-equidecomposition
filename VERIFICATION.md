@@ -1,19 +1,53 @@
 # Borel equidecomposition in Lean 4
 
-**Theorem 1.1 remains conditional in Lean.** The [three-dimensional statement](BorelEquidecomposition/Bridges.lean#L30) and the [printed signature](verification/audit.log#L74) show exactly where the proof starts. Two analytic inputs remain. The proof of measurable matching is included in the project.
+**Theorem 1.1 is formalized in both parts for every Euclidean dimension $d\ge 3$.** The proof includes the two analytic inputs, the conull matching, and the repair of the null sets. It also proves the Euclidean instances of Theorems A and B. The four other geometric actions in the paper lie outside this verification.
 
-[Paper](paper/paper.pdf) · [Lean library](BorelEquidecomposition.lean) · [Audit](Audit.lean) · [Reproduction](#reproduce-the-checks)
+[Manuscript](paper/paper.pdf) · [Lean library](BorelEquidecomposition.lean) · [Spectral gap proof](SPECTRAL-GAP.md) · [Audit](Audit.lean) · [Reproduce the checks](#reproduce-the-checks)
 
-## The statement
+## What Lean proves
+
+| Mathematical statement | Lean declaration |
+|---|---|
+| The [original question](euclidean/target.json) in real three-space | [`Euclidean.borel_equidecomposition`](BorelEquidecomposition/SpectralGap.lean#L55) |
+| One finite list in dimension three for fixed outer and inner radii | [`Euclidean.uniform_borel_equidecomposition`](BorelEquidecomposition/SpectralGap.lean#L46) |
+| Both parts of [Theorem 1.1](paper/paper.tex#L83) for every $d\ge 3$ | [`Euclidean.equidecomposition`](BorelEquidecomposition/AllDimensions.lean#L52) |
+| Classification with an arbitrary Borel target, Euclidean Theorem A | [`Euclidean.classification`](BorelEquidecomposition/AllDimensions.lean#L45) |
+| Uniformity with common compact region and common covering family, Euclidean Theorem B | [`Euclidean.uniform`](BorelEquidecomposition/AllDimensions.lean#L41) |
+
+For the original question, [the fully expanded statement](BorelEquidecomposition/Explicit.lean#L49) uses only Mathlib types and predicates. It deletes unused motions and numbers the nonempty pieces by $0,\ldots,n-1$. Compare [the signature printed by Lean](verification/audit.log#L235) with [Marks, §4 after Theorem 4.1](https://math.berkeley.edu/~marks/papers/measurable_graph_comb.pdf#page=10). The [general Euclidean statement](verification/audit.log#L255) also addresses the higher-dimensional formulation in [Grabowski, Máthé and Pikhurko, §9](https://arxiv.org/pdf/1601.02958v6#page=51).
 
 The space is `EuclideanSpace ℝ (Fin d)` with Borel sets and Lebesgue volume. Each member of [`Direct d`](BorelEquidecomposition/Euclidean.lean#L27) is an affine isometry whose linear part has determinant one. Translations are included. A [`Partition W A B`](BorelEquidecomposition/Partition.lean#L17) gives measurable pieces indexed by a finite set of motions. Their pairwise disjoint union is exactly $A$. Their images under the indicated motions are pairwise disjoint and have union exactly $B$. Both equalities include every exceptional point.
 
-[`Euclidean.three`](BorelEquidecomposition/Bridges.lean#L30) assumes the following facts about the action on $\mathbb R^3$ before either input set is specified.
+In the uniform conclusion the quantifiers matter. Given $d,R,\rho$ with $d\ge3$ and $\rho>0$, Lean proves the existence of a single finite list $W$. Every eligible pair $A,B$ in the closed ball of radius $R$, each containing some open ball of radius $\rho$, uses motions from $W$. The ball centres and the pieces can depend on the pair. The argument proves existence and gives no algorithm for computing those pieces.
 
-1. **Displacement of singular probabilities.** [`FixedGap`](BorelEquidecomposition/Scale.lean#L19) asks for a nonempty finite set $S$ and a single $\eta>0$ such that each Borel probability $\nu$ singular to volume has $\|\nu-s_*\nu\|_{\rm TV}\ge\eta$ for some $s\in S$. The norm is the mass of the total variation measure, with maximum distance two. See K. Slutsky, [*The Borel Ruziewicz problem*, Proposition 6.9 and Theorem 5.8](https://arxiv.org/pdf/2611.24066v1). The formal [two-centre argument](BorelEquidecomposition/ThresholdCentres.lean#L328) gives [this implication](BorelEquidecomposition/Bridges.lean#L11) from [explicit geometric data](BorelEquidecomposition/ThresholdCentres.lean#L297). Constructing those data still requires the angular estimate from the spherical spectral gap, avoidance of exceptional points and the radial and polar measure laws.
-2. **Expansion on one compact region.** For one compact $P$ with nonempty interior, [`DomainExpansion`](BorelEquidecomposition/Expansion.lean#L54) requires that for every $0<\theta<1$ some finite $R$ works for every Borel $E\subseteq P$, giving $|P\cap RE|\ge\min((1-\theta)|P|,|E|/\theta)$. See Ł. Grabowski, A. Máthé and O. Pikhurko, [*Measurable equidecompositions for group actions with an expansion property*, Example 1.9(i) and Theorem 1.11](https://arxiv.org/pdf/1601.02958v6#page=7). Lean proves [transfer to all compact regions with interior](BorelEquidecomposition/Expansion.lean#L613). The [overlap criterion](BorelEquidecomposition/Expansion.lean#L564) gives another route. Its geometric lower bound and angular error estimate still need a concrete proof on a region such as an annulus.
+## The two analytic inputs
 
-These are references to the mathematical literature. Neither fact is declared as an axiom. The two hypotheses are visible in the theorem type, so even a successful kernel replay of this project leaves them to be proved.
+[The reduction](BorelEquidecomposition/Reduction.lean#L38) separates the proof into matching and repair. Matching needs expansion, while repair needs a uniform lower bound for displacement of singular probabilities. [The dimension-three proof](BorelEquidecomposition/SpectralGap.lean) derives both from the same finite set of rotations. [The dimension induction](BorelEquidecomposition/AllDimensions.lean) propagates them separately.
+
+### Starting in three dimensions
+
+The [spherical spectral gap](SPECTRAL-GAP.md) says that the sum of squared displacements under finitely many rotations controls the variance of every real square-integrable function on the unit two-sphere. The proof in this library constructs a family using quaternion words, a trace bound on each polynomial layer and a probabilistic choice of extra rotations.
+
+How does an estimate for functions apply to a probability supported on a null set? First apply it to indicators, then [integrate over superlevel sets](BorelEquidecomposition/AngularTVBound.lean) of a bounded density. For a general probability, [smooth by averaging over small caps](BorelEquidecomposition/AngularTV.lean#L200) and pass to a weak limit. Caps commute with rotations, so this procedure does not increase the displacement. [Thin radial shells](BorelEquidecomposition/AngularLift.lean#L181) lift the resulting total variation bound to angular averaging about any centre in space.
+
+1. **Displacing singular probabilities.** [Average about the origin, then a unit vector, then the origin](BorelEquidecomposition/SphericalReduction.lean#L22). The output is absolutely continuous with respect to volume for every input probability. The [height distribution](BorelEquidecomposition/Zonal.lean#L133) on the two-sphere is uniform on $[-1,1]$, which supplies the [radial distribution after changing centre](BorelEquidecomposition/Axis.lean). The first average assigns zero mass to the second centre. A singular starting measure and the final measure have total variation distance two. The triangle inequality and the angular estimates therefore give [a fixed positive displacement](BorelEquidecomposition/SpectralGap.lean#L27) by one of finitely many motions. Compare K. Slutsky, [*The Borel Ruziewicz problem*, Proposition 6.9 and Theorem 5.8](https://arxiv.org/pdf/2611.24066v1).
+2. **Expanding a compact shell.** Start on $1\le\lVert x\rVert\le 3/2$. [Average the direction, translate by a unit vector and average again](BorelEquidecomposition/Shell.lean#L78). The resulting probability dominates a fixed positive multiple of volume on the shell. If a Borel subset barely grew under the finite motions, the angular error would be small. The lower bound forces mass to reach its complement, giving [quantitative growth](BorelEquidecomposition/AngularGrowth.lean). [Iteration and covering](BorelEquidecomposition/Expansion.lean#L369) yield expansion on every compact region with interior. Compare Ł. Grabowski, A. Máthé and O. Pikhurko, [*Measurable equidecompositions for group actions with an expansion property*, Example 1.9(i) and Theorem 1.11](https://arxiv.org/pdf/1601.02958v6#page=7).
+
+### Adding one coordinate
+
+The formal proof uses [product coordinates](BorelEquidecomposition/Split.lean) in $\mathbb R^{d+1}=\mathbb R\times\mathbb R^d$. A direct motion of the last $d$ coordinates lifts to a direct motion fixing the first coordinate. The extra change of coordinates is a quarter turn, so it also preserves orientation.
+
+**Expansion.** Consider a Borel set $E$ in the cube $P=[-1,1]^{d+1}$. [Round each fibre](BorelEquidecomposition/FiberExpansion.lean) to the full lower-dimensional cube or the empty set. If the finite motions enlarge the set inside $P$ by volume $\delta$, the result is a cylinder $C$ with $|E\mathbin{\triangle} C|\le4\delta$. Let $g$ be the quarter turn. The cylinder $C$ depends on the first coordinate and $g^{-1}C$ depends on the second. Their [independence in the cube](BorelEquidecomposition/CoordinateMix.lean) gives
+
+$$
+|C\setminus g^{-1}C|\,|P|=|C|(|P|-|C|).
+$$
+
+Adding $g$ and the identity to the list gives [the bound](BorelEquidecomposition/CylinderGrowth.lean) $|E|(|P|-|E|)\le13|P|\delta$, with $\delta$ now the growth for the enlarged list. This proves [expansion in the next dimension](BorelEquidecomposition/CubeExpansion.lean).
+
+**Displacement.** A singular probability can give full mass to an exceptional family of fibres. Start with a Borel null set of full probability and saturate it under the finite family of lifted motions. Fubini gives null sections away from a Lebesgue null set of first coordinates. If the exceptional cylinder carries at most half the probability, the regular part has mass at least one half and every section of this part is null. Otherwise, [change coordinates](BorelEquidecomposition/ProductGap.lean) so the exceptional cylinder has a null section at every height, and saturate the resulting null base under the lower-dimensional motions. This uses the second, conjugated family of motions.
+
+In either case there is a Borel set of mass at least one half with all sections null, invariant under the chosen family of motions. On compact subsets the lower-dimensional gap gives a continuous divergence witness on each section. Strict positivity persists for nearby sections, so [finitely many witnesses suffice](BorelEquidecomposition/ProductGapFields.lean). The choice depends only on the fixed coordinate. [Integrating the resulting field](BorelEquidecomposition/ProductGapIntegral.lean) and controlling what was lost in taking the compact subset yields a positive uniform displacement in dimension $d+1$.
 
 ## Measurable matching
 
@@ -31,14 +65,20 @@ The manuscript invokes a matching theorem. The Lean proof supplies a direct argu
 | Manuscript | Formal result | Scope |
 |---|---|---|
 | §2 | [Uniform expansion](BorelEquidecomposition/Expansion.lean#L81) and [matching](BorelEquidecomposition/Matching.lean#L21) | A common finite cover and expansion give a finite list of motions for conull matching. |
-| §3, Lemma 3.1 | [TV witnesses](BorelEquidecomposition/Separation.lean#L327), [separation](BorelEquidecomposition/Separation.lean#L194), [threshold selection](BorelEquidecomposition/Threshold.lean#L554) | From displacement, continuous tests and separation give local fields. A common threshold produces a Borel field with pointwise divergence control. |
+| §3, Lemma 3.1 | [TV witnesses](BorelEquidecomposition/Separation.lean#L327), [separation](BorelEquidecomposition/Separation.lean#L194), [threshold selection](BorelEquidecomposition/Threshold.lean#L554) | From displacement, continuous tests and separation give local fields. Averaging over a shared threshold produces a Borel field with pointwise divergence control. |
 | §3, Lemma 3.2 | [Integer compression](BorelEquidecomposition/Compression.lean#L389) | Rounding, finite labels and iteration give an injection with bounded word length. |
 | §4 | [Scaling](BorelEquidecomposition/Scale.lean#L63), [covering](BorelEquidecomposition/Balls.lean#L142), [folding](BorelEquidecomposition/Folding.lean#L205), [absorption](BorelEquidecomposition/Absorption.lean#L57) | Conjugating by dilations preserves the allowed motions. The formal proof uses overlapping balls in place of half-open cubes and retains a chosen ball index in the label. |
 | §2, Proposition 2.3 | [Repair](BorelEquidecomposition/Repair.lean#L123), [Schröder–Bernstein](BorelEquidecomposition/Bernstein.lean#L17), [pieces](BorelEquidecomposition/Partition.lean#L23) | Saturate both exceptional sets and build two injections, then a pointwise bijection and a disjoint partition. |
-| §1 | [Necessity](BorelEquidecomposition/Classification.lean#L39), [classification](BorelEquidecomposition/Reduction.lean#L28), [uniformity](BorelEquidecomposition/Reduction.lean#L38) | Necessity is proved without the analytic inputs. For the conditional Euclidean converse the common finite list for fixed radii is chosen before $A,B$. |
-| §5 | [Local packing](BorelEquidecomposition/LocalPacking.lean#L41) | Abstract single-scale criterion. The applications to the other actions in §§5–7 are incomplete. |
+| §1 | [Necessity](BorelEquidecomposition/Classification.lean#L39), [classification](BorelEquidecomposition/Reduction.lean#L28), [uniformity](BorelEquidecomposition/Reduction.lean#L38) | Necessity is proved without the analytic inputs. For the Euclidean converse the common finite list for fixed radii is chosen before $A,B$. |
+| §5 | [Local packing](BorelEquidecomposition/LocalPacking.lean#L41) | Abstract single-scale criterion. The applications to the other actions in §§5–7 are outside the formalized results. |
 
 There is also a [shorter route](BorelEquidecomposition/Upgrade.lean#L49) to a nonuniform partition. Given the displacement gap, a partition measurable for the completion is equivalent to a Borel one for the Euclidean domains. [Restriction to conull Borel pieces](BorelEquidecomposition/Completion.lean#L126) supplies the matching. This route takes a completed-measure partition as input. Its existence for equal-volume sets is the content of [Grabowski, Máthé and Pikhurko, Theorem 1.2](https://arxiv.org/pdf/1601.02958v6#page=2) in this case.
+
+## Recorded verification
+
+The root import reaches all **82 project modules**. Lean's kernel replay covered that complete list. The axiom audit covers **83 distinct declarations**, including the two final theorem signatures and both induction steps. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. The separate Nanoda run checked **56,977 declarations** in their combined dependency closure, including library dependencies.
+
+These checks certify the Lean declarations. The paper includes additional settings and uses different arguments at several steps. The [statement comparison](#what-lean-proves) describes the scope.
 
 ## Reproduce the checks
 

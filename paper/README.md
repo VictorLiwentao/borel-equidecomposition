@@ -22,7 +22,7 @@ The [first unified version](https://github.com/VictorLiwentao/borel-equidecompos
 | Absorb the exceptional set | [Lemma 2.1](paper.tex#L264), proved for Euclidean space in §4.2 | Choose the finite list before the invariant Borel null set. Scaling conjugates the motions and never acts on a piece by itself. |
 | Repair the matching | [Proposition 2.3](paper.tex#L299) | Saturate both defects under one countable group. Two Borel injections and Schröder–Bernstein give a bijection on the enlarged defects with a finite list of motions. |
 
-A formalization of the original question must discharge the supporting results used in these steps, including the matching and spectral gap inputs. A theorem conditional on them would cover only the reduction. Neither the uniform bound nor the other geometric actions are prerequisites for the original three-dimensional statement.
+The [Lean proof](../BorelEquidecomposition/AllDimensions.lean#L52) establishes both conclusions for every $d\ge3$. It proves the [spherical spectral gap](../SPECTRAL-GAP.md) and supplies its own matching argument. The [verification guide](../VERIFICATION.md) explains where the formal proof follows a different route from the manuscript. For the original three-dimensional question see the [statement with the pieces written out](../BorelEquidecomposition/Explicit.lean#L49).
 
 ## The general results
 

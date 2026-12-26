@@ -3,3 +3,6 @@ module
 public import BorelEquidecomposition.Upgrade
 public import BorelEquidecomposition.LocalPacking
 public import BorelEquidecomposition.Bridges
+public import BorelEquidecomposition.SpectralGap
+public import BorelEquidecomposition.Explicit
+public import BorelEquidecomposition.AllDimensions

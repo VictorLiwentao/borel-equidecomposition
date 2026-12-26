@@ -4,4 +4,4 @@ axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 44214 declarations with no errors
+Checked 56977 declarations with no errors

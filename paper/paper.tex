@@ -1,0 +1,1248 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Borel equidecomposition and the absorption of null sets}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{booktabs}
+\usepackage{bookmark}
+
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\subjclass[2020]{Primary 03E15, 28A05. Secondary 37A15, 43A07}
+\keywords{Borel equidecomposition, measurable matching, spectral gap, invariant measures}
+\title[Borel equidecomposition and null sets]{Borel equidecomposition\\ and the absorption of null sets}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{First draft December 25, 2026 \enspace$\cdot$\enspace Revised December 26, 2026}
+\begin{document}
+\begin{abstract}
+Two bounded Borel sets in $\R^d$, $d\ge3$, with nonempty interior
+and equal volume admit a finite equidecomposition by orientation-preserving
+rigid motions with Borel pieces. We prove the corresponding classification
+for five geometric actions, including rotations of the two-sphere and
+direct isometries of the hyperbolic plane. Under common covering bounds
+one finite list of motions works for all pairs. The main step is to
+repair a matching on its null exceptional sets. A pointwise flow lets
+us compress many labelled copies of a null set into a few copies.
+We control how far the points move during compression, then realize the
+remaining labels in disjoint regions of the target.
+\end{abstract}
+\maketitle
+
+\section{The results}\label{sec:intro}
+
+Suppose a ball and a cube in $\R^3$ have equal volume. Can one cut
+the ball into finitely many Borel sets and move them by rotations and
+translations to partition the cube? Yes. We prove this for every pair
+of bounded Borel sets of equal volume with nonempty interior, in
+every dimension $d\ge3$. The pieces must account for every point,
+even on an uncountable set of measure zero.
+
+Grabowski, M\'ath\'e and Pikhurko \cite[Theorem~1.2 and \S9]{GMP}
+proved the result for Lebesgue measurable pieces and asked for Borel
+pieces. Marks \cite[\S4]{Marks} also recorded the question.
+Taking a Borel subset of full measure in each measurable piece leaves
+two Borel null sets, one on each side. They may have different
+cardinalities. We enlarge both defects simultaneously before constructing
+a new matching on them.
+
+\subsection{Five actions}
+For an action $G\curvearrowright X$, a \emph{piecewise motion} on a Borel
+set is a map given on each member of a finite Borel partition by an
+element of $G$. A \emph{Borel equidecomposition} is a bijective
+piecewise motion onto the target set. Thus both partitions are Borel
+and there are no omitted points. In the following table from
+\cite[Example~1.9]{GMP}, $m$ denotes the usual volume of the space.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+& Space $X$ & Allowed group $G$ & Dimension\\
+\midrule
+(i)& $\R^d$ & orientation-preserving isometries & $d\ge3$\\
+(ii)& $\mathbb S^d$ & $\SO(d+1)$ & $d\ge2$\\
+(iii)& $\R^2$ & $\R^2\rtimes\SL_2(\Z)$ & $2$\\
+(iv)& $\R^2\setminus\{0\}$ & $\SL_2(\R)$ & $2$\\
+(v)& $\mathbb H^d$ & orientation-preserving isometries & $d\ge2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In (iii) a motion is $x\mapsto Ax+v$ with $A\in\SL_2(\Z)$ and any
+$v\in\R^2$. In (iv) the maps are linear and compact closure requires
+the set to be bounded away from the origin.
+
+For a finite set $T\subseteq G$ write $TA=\bigcup_{t\in T}tA$.
+Let $\calC$ consist of the subsets $A$ of $X$ with compact closure
+such that $TA$ contains a nonempty open set for some finite $T$.
+
+\begin{main}[Classification]\label{main}
+In any of (i)--(v), let $A\in\calC$ be Borel and $B\subseteq X$ Borel.
+Then $A$ and $B$ are Borel equidecomposable if and only if
+$B\in\calC$ and $m(A)=m(B)$.
+\end{main}
+
+\begin{main}[Uniform list of motions]\label{uniform}
+In any of (i)--(v), fix a compact set $P\subseteq X$ with nonempty
+interior and a finite $T\subseteq G$. There exists a finite $W\subseteq G$
+such that for all Borel sets $A,B\subseteq P$ satisfying
+\[
+                 P\subseteq TA\cap TB,\qquad m(A)=m(B),
+\]
+there is a Borel equidecomposition by elements of $W$.
+In particular, one list works for all equal-volume Borel subsets
+of $P$ each containing an open ball of a prescribed radius $\rho>0$.
+\end{main}
+
+The list in Theorem~\ref{uniform} bounds the number of pieces by
+$|W|$, since pieces moved by the same element can be joined. The
+partition itself may depend on $A$ and $B$. The next statement
+specializes both theorems to the original Euclidean problem.
+
+\begin{corollary}[Euclidean equidecomposition]\label{euclidean}
+For $d\ge3$, two bounded Borel subsets of $\R^d$ with nonempty
+interior admit a finite Borel equidecomposition by maps
+$x\mapsto Ux+b$, $U\in\SO(d)$, if and only if they have equal
+Lebesgue measure. If both lie in $\overline B(0,R)$ and each
+contains a ball of radius $\rho>0$, the list of allowed maps
+can be fixed in terms of $d,R,\rho$ alone.
+\end{corollary}
+
+\begin{proof}
+Nonempty interior gives the covering condition with $T=\{1\}$
+for membership in $\calC$. Apply Theorem~\ref{main} and the last
+assertion of Theorem~\ref{uniform} with $P=\overline B(0,R)$.
+\end{proof}
+
+\subsection{Why the exceptional sets can be matched}
+The measurable matching is supplied by \cite{GMP}. Our task is to
+move the part of an invariant null set lying in a compact region
+into a prescribed open ball, injectively and by a finite list of motions
+fixed in advance. We call this \emph{absorption}.
+
+A local form of Slutsky's argument for the Borel Ruziewicz problem
+\cite{Slutsky} gives a bounded Borel flow with excess outflow at
+every exceptional point in the region of interest. Rounding gives
+a way of moving $C+1$ labelled copies injectively into $C$ copies
+of a slightly larger region. One cannot simply drop the labels from
+such an injection. Related questions about removing multiplicities
+arise in Borel paradoxical decompositions \cite[Question~7.7]{BBW}.
+We retain the labels until we can place each copy in its own part
+of the target.
+
+In Euclidean space, $k$ rounds of compression reduce $2^k C$ copies
+to $C$ copies. The output of a unit cube meets only $O_d((1+k)^d)$
+grid cubes. Folding the output back to the original cube costs one
+label per visited cube. For sufficiently large $k$ the folding
+step therefore leaves strictly fewer labels than we started with. The grid can then be scaled to fit the surviving copies into
+the prescribed ball.
+
+On the sphere and in hyperbolic space we use small balls in place
+of a periodic grid. The number of labels and the distance travelled
+both matter. Section~\ref{sec:packing} isolates the required estimates.
+In dimension two, the restricted spectral gap theorem of Boutonnet,
+Ioana and Salehi Golsefidy \cite{BISG} enters through the small
+generating sets constructed in Section~\ref{sec:gap}. For the
+affine plane, the integer linear parts call for a different construction
+on the torus in Section~\ref{sec:torus}.
+
+For the original question one can stop after Section~\ref{sec:centres}.
+The proof there uses the classical spectral gap on the unit sphere.
+Only the extensions to the other actions require the additional
+arguments in Sections~\ref{sec:packing}--\ref{sec:torus}.
+
+\clearpage
+\section{Completing a matching on a null set}\label{sec:match}
+
+For a finite list $F\subseteq G$ call $Y$ \emph{$F$-invariant} if
+$gY=Y$ for every $g\in F$. The order of the quantifiers in the
+following lemma is essential. The list must be fixed before we
+enlarge the defects to an invariant set.
+
+\begin{lemma}[Absorption]\label{absorb}
+For each of the five actions, let $P\subseteq X$ be compact and
+$U\subseteq X$ nonempty and open. There is a finite $F\subseteq G$
+such that for every $F$-invariant Borel null set $Y$ there is an
+injective piecewise motion
+\[
+                     P\cap Y\longrightarrow U\cap Y
+\]
+using only elements of $F$.
+\end{lemma}
+
+Section~\ref{sec:centres} proves the Euclidean case,
+Sections~\ref{sec:packing}--\ref{sec:gap} treat (ii), (iv) and (v),
+and Section~\ref{sec:torus} treats (iii). One consequence illustrates why the
+invariance requirement is harmless.
+
+\begin{corollary}\label{cap}
+For every nonempty open cap $U\subseteq\mathbb S^2$ there is a finite
+list of rotations such that any Borel set of area zero on the sphere
+can be cut into Borel pieces and moved disjointly into $U$ by
+rotations on the list.
+\end{corollary}
+\begin{proof}
+Take $P=\mathbb S^2$. Enlarge the given null set to the union
+of its translates by the countable group $\langle F\rangle$.
+Apply Lemma~\ref{absorb} and restrict to the original set.
+\end{proof}
+
+\subsection{The repair step}
+A conull partial matching is a bijective piecewise motion $h:A_0\to B_0$
+between Borel subsets of $A,B$ whose complements in $A,B$ are null.
+The image of a Borel set under a piecewise motion is Borel, being a
+finite union of homeomorphic images of Borel sets.
+
+\begin{proposition}[Repair]\label{repair}
+Assume Lemma~\ref{absorb} for the given action. Fix $P,T$ as in
+Theorem~\ref{uniform} and a finite set $W_0\subseteq G$. If
+$A,B\subseteq P$ are Borel, $P\subseteq TA\cap TB$, and a conull
+partial matching uses $W_0$, it extends after changes on null sets
+to an exact Borel equidecomposition. The enlarged list of motions
+depends only on $P,T,W_0$.
+\end{proposition}
+
+\begin{proof}
+Choose a ball $U$ with closure inside the interior of $P$ such that
+the sets $t^{-1}U$, $t\in T$, are pairwise disjoint. Indeed the
+coincidence set of two distinct inverse motions is closed with
+empty interior. Isometries of the connected space forms and the
+linear or affine maps in the table are determined by their values
+on any open set. Avoid the finitely many coincidence sets, then
+shrink a ball around the point obtained. At each $x\in U$, apply
+the first $t^{-1}$ in a fixed order with $t^{-1}x\in B$. Such a
+$t$ exists by the covering hypothesis. Disjointness gives a Borel
+injection into $B$. The same construction works for $A$.
+
+Let $F$ be the list for $P,U$ in Lemma~\ref{absorb}. For the given
+$h:A_0\to B_0$ put $\Gamma=\langle W_0\cup T\cup F\rangle$ and
+\[
+ Y=\bigcup_{\gamma\in\Gamma}\gamma\big((A\setminus A_0)
+                               \cup (B\setminus B_0)\big).
+\]
+This is an invariant Borel null set since $\Gamma$ is countable.
+Thus $h$ takes $A\setminus Y$ bijectively onto $B\setminus Y$.
+On the exceptional sets $E=A\cap Y$ and $H=B\cap Y$ we have
+\[
+ E\ \lhook\joinrel\longrightarrow\ U\cap Y\
+   \lhook\joinrel\longrightarrow\ H,\qquad
+ H\ \lhook\joinrel\longrightarrow\ U\cap Y\
+   \lhook\joinrel\longrightarrow\ E .
+\]
+In each chain the first arrow uses $F$, the second $T^{-1}$.
+Write $i:E\to H$ and $j:H\to E$ for the composites.
+
+The set $Z=\bigcup_{n\ge0}(ji)^n(E\setminus j(H))$ is Borel and
+satisfies $Z=(E\setminus j(H))\sqcup j(i(Z))$. Hence $j$ maps
+$H\setminus i(Z)$ bijectively onto $E\setminus Z$. Use $i$ on $Z$
+and $j^{-1}$ on $E\setminus Z$. The countable union only decides
+which map to use. The resulting bijection joined to $h$ off $Y$
+uses the finite list
+\[
+                    W=W_0\cup T^{-1}F\cup F^{-1}T. \qedhere
+\]
+\end{proof}
+
+For Theorem~\ref{main} alone, \cite[Corollary~1.12]{GMP} supplies
+a measurable equidecomposition. Restrict each piece to a conull Borel
+subset of it. The resulting partial matching is Borel, and the omitted
+points on each side form a Borel null set. Proposition~\ref{repair}
+then applies with the compact set and the finite cover constructed
+below. To prove Theorem~\ref{uniform} we need more control over $W_0$.
+
+\subsection{The uniform conull matching}
+\begin{proof}[Proof of Theorem~\ref{uniform} assuming Lemma~\ref{absorb}]
+Enlarge $T$ to include the identity and put $q=|T|$. Then
+$m(B)=m(A)\ge m(P)/q$. Fix $0<\theta<1/(2q)$.
+Since $P\in\calC$, it is a domain of expansion by
+\cite[Theorem~1.11]{GMP}.
+Thus some finite $R\subseteq G$ has
+\[
+ m(P\cap RE)\ge\min\big\{(1-\theta)m(P),\,m(E)/\theta\big\}
+                       \qquad(E\subseteq P\text{ Borel}).
+\]
+On separate copies of $A$ and $B$ join points by motions from the
+symmetric set $W_0=T^{-1}R\cup R^{-1}T$. We check the bipartite
+expansion condition of \cite[(2.5)]{GMP}, following their matching
+argument. For Borel $E\subseteq A$ with $m(P\cap RE)\ge m(E)/\theta$,
+some $tB$ for $t\in T$ meets $P\cap RE$ in measure at least
+$m(E)/(q\theta)$. Applying $t^{-1}$ gives at least $2m(E)$ in
+neighbour measure. Otherwise $m(P\setminus RE)\le\theta m(P)<m(B)/2$.
+As $R\subseteq W_0$, the neighbours then occupy more than half of $B$.
+The same argument works from $B$. The graph is Borel, locally finite
+and generated by finitely many measure-preserving maps. The two copies can be
+realized as the two layers of $X\times\{0,1\}$ with the sum measure,
+letting an extra involution exchange layers. This is a Polish space
+with a $\sigma$-finite invariant Borel measure positive on all
+nonempty open sets. The almost-everywhere
+matching theorem of Lyons and Nazarov \cite[Remark~2.6]{LN} in the
+form of \cite[Theorem~3.3]{GMP} yields a conull Borel matching.
+We can choose for each matched pair the first witnessing motion in
+$W_0$.
+Proposition~\ref{repair} supplies the required list $W$.
+
+Finally, for the ball assertion, the open sets
+$\{(x,y)\in P^2:D(t^{-1}y,x)<\rho\}$ for $t\in G$ cover $P^2$
+by transitivity, where $D$ is the metric of $X$. A finite subcover
+gives a set $T$ with $P\subseteq T B(x,\rho)$ for every $x\in P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{uniform}]
+A piecewise bijection preserves volume. Also $B$ is covered by finitely
+many translates of $A$, so its closure is compact. The inverse maps
+show that finitely many translates of $B$ cover $A$, proving $B\in\calC$.
+
+Conversely, suppose both sets belong to $\calC$ and have equal volume.
+Fix a compact neighbourhood $P$ of $\overline{A\cup B}$. By definition,
+$T_A A$ contains some nonempty open $U_A$ for a finite $T_A\subseteq G$.
+Transitivity implies that the translates of $U_A$ cover $P$, and
+compactness gives a finite subcover. Composing its motions with $T_A$
+gives a finite family whose images of $A$ cover $P$. Repeat for $B$
+and take the union of the two families as $T$ in Theorem~\ref{uniform}.
+\end{proof}
+
+\subsection{Invariant charges}
+\begin{corollary}\label{charges}
+For each action in the table, every nonnegative finite-valued
+$G$-invariant finitely additive measure on the ring of relatively
+compact Borel sets is a constant multiple of $m$.
+\end{corollary}
+For (i) and (ii) this is the Borel Ruziewicz theorem of Slutsky
+\cite[Theorems A and B]{Slutsky}. Compare \cite[Theorem~1.14]{GMP}
+for charges defined on a larger ring.
+\begin{proof}[Proof of Corollary~\ref{charges}]
+Let $\lambda$ be such a measure. Choose two disjoint relatively
+compact open balls. For some $a>0$ each contains open balls of
+every volume $0<t<a$. By Theorem~\ref{main} the value of $\lambda$
+on any relatively compact Borel set of volume $t$ with nonempty interior
+depends only on $t$.
+Call this value $l(t)$. Taking disjoint balls of volumes $s,t$
+shows $l(s+t)=l(s)+l(t)$ for $s,t>0$, $s+t<a$. Thus $l$ is increasing
+in the weak sense and $l(t)=ct$ by rational approximation.
+
+Partition an arbitrary relatively compact Borel set into finitely
+many Borel sets each contained in a ball of volume less than $a/2$
+whose closure misses an open ball. Such a cover exists by compactness.
+For each part $E$ adjoin an open ball $D$ of volume less than $a/2$
+disjoint from $E$. Subtracting $\lambda(D)$ from $\lambda(E\cup D)$
+gives $\lambda(E)=c m(E)$. Add over the partition.
+\end{proof}
+
+\section{A local Borel flow and its integer form}\label{sec:flow}
+
+Throughout this section $X$ is a locally compact second countable
+metric space with a Radon measure $m$, and $S$ is a nonempty finite
+symmetric set of $m$-preserving homeomorphisms. Put $s=|S|$ and
+write $S^{\le j}$ for words of length at most $j$, including the
+identity. In this section
+invariance means $S$-invariance. For a signed measure $\lambda$, use the norm
+$\|\lambda\|_{\TV}=|\lambda|(X)$. For a field $H=(H_g)_{g\in S}$
+of functions on $X$ write
+\[
+  \operatorname{div} H(x)=\sum_{g\in S}
+            \big(H_g(x)-H_g(g^{-1}x)\big).
+\]
+
+\subsection{Pointwise divergence}
+\begin{lemma}\label{local}
+Let $K\subseteq X$ be compact and $0<\eta\le 2$. Suppose
+\begin{equation}\label{sing}
+  \max_{g\in S}\|g_*\nu-\nu\|_{\TV}\ge\eta
+\end{equation}
+for every Borel probability $\nu\perp m$ supported on $K$.
+For any invariant Borel null set $Y$ there is a Borel field $H$
+vanishing off $Y$ with
+\[
+ 0\le H_g\le 8/\eta,\qquad
+ \operatorname{div}H(x)\ge 1\quad(x\in K\cap Y).
+\]
+\end{lemma}
+
+\begin{proof}
+We localize Slutsky's construction \cite[Lemma~3.2 and \S4]{Slutsky}.
+The test sets must be confined to $K$, but our fields are defined
+on $X$ because an edge can leave $K$.
+
+\smallskip\noindent\emph{Continuous fields for compact null sets.}
+Set $M=4/\eta$. Call a compact set $E\subseteq K$ admissible if a
+continuous field $c$ on $X$ with $0\le c_g\le M$ has
+$\operatorname{div} c>1$ on $E$. Every compact null $E$ is admissible.
+Indeed for nonempty $E$ consider in $C(E,\R)$ the restrictions of
+divergences of continuous bounded real fields $b$ with
+$\sum_g\|b_g\|_\infty<2/\eta$. If this convex set misses the open
+convex set of functions strictly above one, separation gives a nonzero
+continuous functional bounded above on the former by its infimum on
+the latter. It is positive, since the latter set is closed under
+addition of nonnegative functions. Normalize it to a probability
+$\nu$ on $E$ by the Riesz representation theorem. Then
+$\int\operatorname{div} b\,d\nu\le1$. Testing one component and its
+negative gives
+$\|\nu-(g^{-1})_*\nu\|_{\TV}\le\eta/2$ for each $g$, since continuous
+tests on $E\cup g^{-1}E$ extend to $X$ with the same bound. This
+contradicts \eqref{sing}. Thus some such $b$ works. Adding the constant
+$\|b_g\|_\infty$ to each component leaves divergence unchanged and
+gives $c$.
+
+\smallskip\noindent\emph{Compact covers with slowly varying cutoffs.}
+Choose positive integers $L_j$ for $j\ge1$ so that
+$Ms\sum_j L_j^{-1}\le 1/2$. Put $Z=Y\cap K$. Choose compact
+$D_j\subseteq K$ such that every point of $Z$ belongs to infinitely
+many $D_j$ and
+\[
+ m(D_j)\le a_j:=2^{-j}/|S^{\le L_j}|.
+\]
+For clarity, split the indices into countably many disjoint infinite
+lists. On each list $j_1,j_2,\ldots$, choose a relatively open
+$U\subseteq K$ containing $Z$ of measure less than $a_{j_1}$.
+Let $u$ be a continuous nonnegative function on $K$ positive exactly
+on $U$. Pick $t_\ell\downarrow0$ strictly positive with
+$m(\{0<u\le t_\ell\})<a_{j_{\ell+1}}$ by continuity from above.
+Take $\{u\ge t_1\}$ and then the closed bands
+$\{t_{\ell+1}\le u\le t_\ell\}$ in succession. Each list covers $Z$.
+
+Define compact $E_j=S^{\le L_j}D_j$ and Borel functions
+\[
+ \phi_j(x)=\frac1{L_j}\sum_{h=0}^{L_j-1}
+                         \mathbf 1_{S^{\le h}D_j}(x).
+\]
+Then $m(E_j)\le2^{-j}$, $\phi_j=1$ on $D_j$ and $\phi_j=0$ off
+$E_j$. Distances in word length to $D_j$ change by at most one
+across an edge (or remain infinite), so
+$|\phi_j(x)-\phi_j(g^{-1}x)|\le 1/L_j$.
+
+\smallskip\noindent\emph{Averaging choices.}
+For each nonempty finite set of indices $J$ with admissible
+$K\cap\bigcap_{j\in J}E_j$, fix one witnessing field $c^J$.
+At $x\in Y$ and $0\le t<1$ list in increasing order the active indices
+$j$ with $\phi_j(x)>t$. Select the field for the shortest nonempty
+initial segment of this list that has a witness, and the zero field if
+none exists. Denote the selected \emph{whole field} by $c^{x,t}$.
+The selection is Borel since each finite initial segment is specified
+by finitely many Borel tests, with a countable search for success.
+
+For $x\in Z$ the list is infinite. Intersecting $K$ successively
+with the active $E_j$ gives nested compact sets containing $x$.
+Their intersection has measure zero. A continuous witness for this
+intersection works on an open neighbourhood of it, hence on a finite
+stage by compactness. Thus
+$\operatorname{div}c^{x,t}(x)>1$ for every $x\in Z$ and $t<1$.
+
+For $x\in Y$ put $H_g(x)=2\int_0^1 c^{x,t}_g(x)\,dt$, and put
+$H_g=0$ off $Y$. These functions are Borel by bounded Borel integration.
+At $x\in Z$ the neighbour $g^{-1}x$ is in $Y$. Its active list
+can differ from that at $x$ only for $t$ in a set of length at most
+$\sum_j 1/L_j$. Outside this exceptional set of thresholds the two choices
+of the entire field coincide, so that both evaluations at $g^{-1}x$
+are identical. On the exceptional set the cost is at most $M$.
+Consequently
+\[
+ \tfrac12\operatorname{div} H(x)\ \ge\
+ \int_0^1\operatorname{div} c^{x,t}(x)\,dt-Ms\sum_j 1/L_j
+ \ \ge\ \tfrac12 .
+\]
+This proves the lemma without any condition on divergence off $K$.
+\end{proof}
+
+\subsection{Integer labels}
+The next step turns excess divergence into a finite rule for moving
+points. Its cost is measured both by the number of surviving labels
+and by the maximum length of a word used to move any one point.
+
+\begin{lemma}[Compression with a word-length bound]\label{compress}
+Under the hypotheses of Lemma~\ref{local}, put
+\[
+ C=s\left\lceil 8(s+1)/\eta\right\rceil,\qquad [b]=\{1,\ldots,b\}.
+\]
+Suppose $D\subseteq X$ is Borel, $k\ge 0$ an integer, and
+$S^{\le kC}D\subseteq K$. For every invariant Borel null set $Y$
+there is a Borel injection
+\[
+  (D\cap Y)\times [2^k C]\ \longrightarrow\
+             (S^{\le kC}D\cap Y)\times[C]
+\]
+acting on the first coordinate by words of length at most $kC$.
+The chosen words can be recorded by a Borel function.
+\end{lemma}
+
+\begin{proof}
+Take $H$ from Lemma~\ref{local}. Send $f_g(x)=\lfloor (s+1)H_g(x)\rfloor$
+integer units on the directed edge from $x$ to $gx$ labelled $g$.
+Write $O(x)=\sum_g f_g(x)$ and $I(x)=\sum_g f_g(g^{-1}x)$.
+We have $O\le C$ everywhere and $O-I\ge1$ on $K\cap Y$, since the
+loss from rounding outgoing edges is at most $s$ and rounding incoming
+edges can only help.
+
+For $E\subseteq K\cap Y$ Borel with $S^{\le1}E\subseteq K$, assign the
+first $O(x)$ of $C+1$ labels at $x\in E$ to these edges in a fixed
+order, distinguishing parallel units by their index along the edge.
+The rest stay. At $y\in S^{\le1}E$ the number of arrivals is at most
+\[
+ I(y)+\mathbf 1_E(y)(C+1-O(y))\le I(y)+C+1-O(y)\le C.
+\]
+Assign new labels by the rank among arrivals, ordering by generator
+and unit index and using a separate symbol for stays, ordered by their original labels.
+For a fixed
+generator $g$ the only possible source is $g^{-1}y$. Hence this is a
+Borel injection, including at loops and coinciding images.
+
+With $b>C$ labels we may operate on the first $C+1$ and relabel the
+other $b-C-1$ stationary labels in a separate range, reducing $b$
+to $b-1$ and enlarging $E$ to $S^{\le1}E$. Thus $C$ steps reduce
+$2C$ to $C$. Pair blocks of size $C$, applying this procedure to
+each pair in parallel with disjoint output labels. Starting with
+$2^k$ blocks, $k$ rounds leave one block. Every intermediate point
+lies in $S^{\le kC}D\cap Y$ and every path is recorded by finitely
+many Borel tests. This proves the assertion.
+\end{proof}
+
+\section{Two centres and the Euclidean proof}\label{sec:centres}
+
+\subsection{A gap independent of the distance between the centres}
+We extend Slutsky's Euclidean displacement estimate
+\cite[Proposition~6.9]{Slutsky} to the other two spaces of constant
+curvature. The distance between the two centres can be arbitrarily
+small. The gap below is independent of this distance.
+
+\begin{proposition}\label{prop:centres}
+Let $X$ be $\R^d$, $\mathbb S^d$ or $\mathbb H^d$, where $d\ge 3$.
+Write $D$ for geodesic distance, $m$ for volume and $o\in X$ for a
+base point. There are $L<\infty$ and $\eta>0$, depending only on $d$,
+such that for each $0<r<1$ there is a nonempty symmetric set $S_r$
+of at most $L$ orientation-preserving isometries with
+\begin{equation}\label{eq:centres-gap}
+  \max_{s\in S_r}\|s_*\nu-\nu\|_{\TV}\ge\eta
+   \qquad\text{for every Borel probability $\nu\perp m$.}
+\end{equation}
+For every word $w$ of length at most $k$ in $S_r$ and every $x\in X$,
+\begin{equation}\label{eq:centres-speed}
+  D(o,wx)\le D(o,x)+2kr.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $b$ with $D(o,b)=r$. For $a=o,b$ identify the stabilizer of
+$a$ in the orientation-preserving isometry group with $\SO(d)$ by
+choosing an oriented orthonormal frame at $a$. Write $A_a$ for
+averaging a measure over this compact stabilizer using Haar probability.
+Thus $A_a\delta_x$ is the uniform probability on the geodesic sphere
+of radius $D(a,x)$ about $a$. This includes the point masses at $a$
+and, on the round sphere, at its antipode.
+
+By the spherical spectral gap theorem of Margulis, Sullivan and
+Drinfeld \cite{Mar,Sul,Dri}, in the form stated in
+\cite[Theorem~5.8]{Slutsky}, there exist a finite nonempty
+symmetric $Q\subseteq\SO(d)$ and $\kappa>0$ such that, on the unit
+tangent sphere with uniform probability $\sigma$,
+\[
+  \kappa^2\|f-\sigma(f)\|_2^2
+       \le \sum_{q\in Q}\|f-f\circ q\|_2^2
+       \qquad(f\in L^2(\sigma)).
+\]
+Write $Q_a$ for its copy fixing $a$, and put $S_r=Q_o\cup Q_b$.
+Each generator moves $o$ by at most $2r$, proving
+\eqref{eq:centres-speed}.
+
+\smallskip
+\noindent\emph{Averaging one centre at a time.}
+For every Borel probability $\nu$ on $X$ we have
+\begin{equation}\label{eq:one-centre}
+  \|\nu-A_a\nu\|_{\TV}
+       \le 2\kappa^{-2}\sum_{s\in Q_a}\|\nu-s_*\nu\|_{\TV}.
+\end{equation}
+Indeed, for $f=\mathbf 1_E$ one has
+$\|f-\sigma(f)\|_1=2\|f-\sigma(f)\|_2^2$ and
+$\|f-f\circ q\|_2^2=\|f-f\circ q\|_1$.
+Apply the resulting $L^1$ inequality to the superlevel sets of
+a nonnegative integrable function and integrate in the level.
+Polar coordinates about $a$ then give \eqref{eq:one-centre} for
+measures with densities, by integrating the angular inequality in the
+radius. For general $\nu$, replace each point by normalized volume on
+the ball of radius $t$ about it. This operation contracts total
+variation, commutes with every isometry and converges weakly to the
+identity as $t\downarrow0$. It also commutes with $A_a$. Lower
+semicontinuity of the total variation norm under weak convergence
+proves \eqref{eq:one-centre}.
+
+\smallskip
+\noindent\emph{Three averages.}
+We claim $A_oA_bA_o\nu\ll m$. The first average $A_o\nu$ gives
+zero mass to $b$ and, in the spherical case, to its antipode, since
+neither is a singleton orbit of the stabilizer of $o$.
+Hence $A_bA_o\nu$ is a mixture of uniform measures on nondegenerate
+geodesic spheres about $b$. On one such sphere of radius $t$ let
+$u=D(o,x)$ and let $z$ be the cosine of the angle at $b$ between
+the directions to $o$ and to $x$. The variable $z$ has a density
+on $[-1,1]$. The three cosine laws give
+\[
+\begin{array}{ll}
+  u^2=r^2+t^2-2rtz, & X=\R^d,\\
+  \cos u=\cos r\cos t+\sin r\sin t\,z, & X=\mathbb S^d,\\
+  \cosh u=\cosh r\cosh t-\sinh r\sinh t\,z, & X=\mathbb H^d .
+\end{array}
+\]
+In every case the coefficient of $z$ is nonzero. The left side thus
+has a density, and so does $u$, since its displayed function is
+locally Lipschitz and maps Lebesgue null sets to null sets.
+The mixture retains this absolute continuity in $u$. Averaging
+once more about $o$ gives uniform angular measure at each radius.
+The polar volume density is strictly positive at every interior
+radius, proving the claim.
+
+If $\nu\perp m$, it follows that
+$\|\nu-A_oA_bA_o\nu\|_{\TV}=2$. Telescoping and using contraction
+by each average, we obtain
+\[
+  2\le 2\|\nu-A_o\nu\|_{\TV}+\|\nu-A_b\nu\|_{\TV}
+     \le 6\kappa^{-2}|Q|\max_{s\in S_r}\|\nu-s_*\nu\|_{\TV}.
+\]
+This proves \eqref{eq:centres-gap} with $\eta=\kappa^2/(3|Q|)$ and
+$L=2|Q|$.
+\end{proof}
+
+\subsection{Folding the Euclidean grid}\label{sec:grid}
+
+We now prove Lemma~\ref{absorb} in case (i). The following argument
+uses rotations about two \emph{fixed} centres. It explains the role
+of the labels before we allow the generators to vary with scale.
+
+Put $Q=[0,1)^d$ and abbreviate $E\times[t]$ to $tE$ for a positive
+integer $t$. Write $tE\preceq qH$ for a Borel injection
+$tE\to qH$ whose spatial component uses finitely many motions.
+These comparisons compose, and one may take disjoint unions by
+recording the index of the summand.
+
+\begin{lemma}[Folding]\label{fold}
+For $d\ge3$ there are a finite symmetric set $S$ of direct isometries
+and a positive integer $q$ such that, whenever a Borel null set $Y$
+is invariant under $S$ and integer translations, $E=Q\cap Y$ satisfies
+\[
+                       tE\preceq qE\qquad(t=1,2,\ldots).
+\]
+For fixed $t$ the list of possible motions is independent of $Y$.
+\end{lemma}
+
+\begin{proof}
+Choose $o=0$ and $r=1/2$ in Proposition~\ref{prop:centres}, and
+write $S=S_r$. The constant $C$ in Lemma~\ref{compress} is independent
+of the compact region $K$, because \eqref{eq:centres-gap} holds on
+the whole space. For each $k\ge1$ take
+\[
+ K=\overline B(0,\sqrt d+kC),\qquad
+ c_k=(2\lceil\sqrt d+kC\rceil+3)^d.
+\]
+By \eqref{eq:centres-speed}, $S^{\le kC}Q\subseteq K$.
+At most $c_k$ integer translates of $Q$ meet $K$. Apply
+Lemma~\ref{compress} with $D=Q$, translate each output back to $Q$
+and record the index of its cube. The half-open convention gives a
+unique index on faces. Invariance under integer translations puts
+the translated point back in $E$, and the additional index retains
+injectivity. We have proved
+\[
+                         (2^k C)E\preceq(c_k C)E.
+\]
+Choose $k$ so that $2^k>c_k$, possible because $c_k$ grows at most
+polynomially. Set $q=c_k C$. Restricting the source gives
+$(q+1)E\preceq qE$. Whenever $t>q$, use this injection on the first
+$q+1$ labels, and keep the others in a disjoint output range.
+This reduces $t$ by one. Finite iteration proves the claim, since
+all words and cube translations at each step range over fixed finite lists.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{absorb} for Euclidean space]
+Fix the compact source $P$ and nonempty open target $U$. Choose
+$h>0$ so small that $U$ contains $q$ disjoint grid cubes $h(j+Q)$
+with $j\in\Z^d$. For example, inside a ball of radius $\rho$ take
+the cube containing its centre and the next $q-1$ cubes along the
+first axis, with $h\sqrt d(q+1)<\rho$. Let $t$ be the number of
+grid cubes meeting $P$. The case $t=0$ is immediate.
+
+With $D_h x=hx$, include in $F$ the conjugates $D_h S D_h^{-1}$
+and translations by $he_i$ for all standard basis vectors. A
+conjugated motion is again a motion, since
+\[
+           D_h (V\,\cdot+b)D_h^{-1}(x)=Vx+hb .
+\]
+For an $F$-invariant Borel null set $Y$, apply Lemma~\ref{fold}
+to $D_h^{-1}Y$ and conjugate back. With $E_h=Y\cap hQ$ this gives
+the middle arrow in
+\[
+              P\cap Y\ \preceq\ t E_h\ \preceq\ q E_h\
+                                     \preceq\ U\cap Y .
+\]
+The first arrow translates the input to $hQ$ and records the cube.
+The last realizes each label in its own grid cube inside $U$.
+Both arrows preserve membership in $Y$ by $h\Z^d$-invariance.
+Include in $F$ all possible composite motions. This enlarges only
+a fixed finite list and proves the lemma.
+\end{proof}
+
+This completes the Euclidean proof of Corollary~\ref{euclidean}.
+In particular, neither scaling the space nor forgetting a label
+is an allowed move in the equidecomposition. The scaling above
+only specifies a list of rigid motions in the original coordinates.
+
+\section{Packing the remaining labels}\label{sec:packing}
+
+For the curved spaces and the punctured plane we replace the grid
+by two estimates at a common scale. The following criterion separates
+the geometric task of placing the labels from the analytic task of
+producing a displacement gap.
+
+\begin{proposition}[Packing criterion]\label{pack}
+Consider (i), (ii), (iv) or (v), with dimension $d$.
+Fix a base point $o$ and a compact neighbourhood $K$ of $o$.
+In (iv) take $o=e_1$ and Euclidean distance. Suppose that for
+all sufficiently small $r>0$ there is a nonempty finite symmetric
+$S_r\subseteq G$ satisfying \eqref{sing} on $K$ with a fixed
+$\eta>0$. Suppose also that, with $b$ independent of $r$,
+\[
+  |S_r|=O(r^{-1/10}),\qquad
+  D(o,gx)\le D(o,x)+br\qquad(x\in K,\ g\in S_r),
+\]
+where $D$ is the distance on $X$. Then Lemma~\ref{absorb} holds.
+\end{proposition}
+
+\begin{proof}
+Let $P,U$ be as in Lemma~\ref{absorb}. For fixed small $r$, set
+$S=S_r$ and write $C$ for the integer in Lemma~\ref{compress},
+so that $C=O(r^{-1/5})$. We may assume $0<\eta\le2$.
+Let $D_r=\overline B(o,r)$ and $k=\lceil(d+1)\log_2(1/r)\rceil$.
+Then
+\begin{equation}\label{radius}
+ S^{\le kC}D_r\subseteq\overline B(o,\rho)\subseteq K,\qquad
+ \rho=r+brkC,\qquad C\rho=O(r^{3/5}\log(1/r))=o(1).
+\end{equation}
+Indeed the estimate for $C\rho$ follows from the choices of $k$ and
+$C$. It implies $\overline B(o,\rho)\subseteq K$ for small $r$.
+Induction along a word now justifies every use of the displacement
+bound inside $K$.
+
+We use two elementary geometric facts. First, $P$ is covered by
+$O_P(r^{-d})$ images of $D_r$. Second, $C$ pairwise disjoint images
+of $\overline B(o,\rho)$ fit inside $U$ for small enough $r$.
+For the isometric actions, take a maximal $r$-separated subset of
+$P$. Its open balls of radius $r/2$ are disjoint
+and have volumes bounded below by a constant times $r^d$. These
+balls lie in a fixed compact neighbourhood of $P$, which proves
+the covering assertion. For the packing choose $C$ equally spaced
+centres on a fixed short geodesic segment inside $U$ with spacings
+at least $3\rho$, possible by \eqref{radius}. Transitivity realizes all
+these balls as images.
+
+For (iv) write $x^\perp=(-x_2,x_1)$ and set $T_x=[x,x^\perp/|x|^2]\in\SL_2(\R)$, so $T_xo=x$.
+For $x$ ranging over $P$ and a compact line segment inside $U$, both
+$T_x$ and $T_x^{-1}$ have operator norms bounded by a common $L$.
+Thus $T_x D_r$ contains the ball of radius $r/L$ about $x$, and
+$T_x\overline B(o,\rho)$ lies in the ball of radius $L\rho$ about $x$.
+Use the preceding covering and spacing arguments at these two radii.
+
+Choose $r$ small enough that both geometric conditions hold and the
+covering has at most $2^k C$ members, since $2^k\ge r^{-(d+1)}$.
+Include in $F$ the covering and packing maps, their inverses, and $S$.
+For an $F$-invariant Borel null set $Y$, send each $x\in P\cap Y$
+into $D_r\cap Y$ by the inverse of the first covering map whose
+image contains $x$. Retain the index as a label. By
+Lemma~\ref{compress} and \eqref{radius} we have Borel injections
+\[
+ P\cap Y\ \lhook\joinrel\longrightarrow\
+ (D_r\cap Y)\times[2^k C]\ \lhook\joinrel\longrightarrow\
+ (\overline B(o,\rho)\cap Y)\times[C]\
+ \lhook\joinrel\longrightarrow\ U\cap Y .
+\]
+The last arrow uses the packing map specified by the label. The
+composite uses only finitely many motions. Include all of them
+in $F$, independently of $Y$.
+\end{proof}
+
+For the sphere and hyperbolic space in dimensions at least three,
+Proposition~\ref{prop:centres} gives the hypotheses with $b=2$
+and even a bounded number of generators. It also gives another
+proof for Euclidean space. In dimension two the three remaining
+applications of Proposition~\ref{pack} follow from the next theorem.
+
+\section{Small motions that displace singular measures}\label{sec:gap}
+
+For each action below let $m$ denote the usual invariant area and let
+$\|\eta\|_{\mathrm{TV}}=|\eta|(X)$ for a signed measure on $X$.
+For matrices we use the Hilbert--Schmidt norm $\|\cdot\|_{\mathrm{HS}}$.
+Use the unit sphere and the hyperboloid model of the hyperbolic plane.
+
+\begin{theorem}\label{thm:gap}
+Consider any of the three actions
+\[
+ (G,X)=(\mathrm{SO}(3),S^2),\qquad
+ (\mathrm{SO}^{0}(2,1),\mathbb H^2),\qquad
+ (\mathrm{SL}_2(\mathbb R),\mathbb R^2\setminus\{0\}),
+\]
+where the superscript $0$ indicates the identity component.
+Fix a compact set $K\subseteq X$. For every sufficiently small
+$\varepsilon>0$ there is a finite nonempty symmetric set $S\subseteq G$ with
+\[
+ |S|\le 4\varepsilon^{-1/10},\qquad
+ \|s-I\|_{\mathrm{HS}}<\varepsilon\quad(s\in S),
+\]
+such that every Borel probability $\nu$ supported on $K$ and singular
+with respect to $m$ satisfies
+\begin{equation}\label{eq:gap-singular}
+ \max_{s\in S}\|s_*\nu-\nu\|_{\mathrm{TV}}\ge \tfrac14 .
+\end{equation}
+The displacement of points of $K$ by these motions is
+$O_K(\varepsilon)$ in the respective geometric metrics.
+\end{theorem}
+
+For $S^2$, $\mathbb H^2$ and the punctured plane, this gives the
+hypotheses of Proposition~\ref{pack} on taking $\varepsilon=r$.
+In particular the displacement estimate and the triangle inequality
+give the required radial bound. We prove the theorem in two steps.
+
+We use the quantitative restricted spectral gap theorem of
+Boutonnet, Ioana and Salehi Golsefidy. Their estimate allows a
+finite-dimensional exceptional subspace. Square roots of smoothed
+singular probabilities become orthogonal to this subspace in the limit.
+We first construct a small generating set meeting the quantitative
+hypothesis of their theorem. We follow the strategy of
+\cite[\S3.3]{BISG} of finding a large cluster of short words.
+The explicit construction below controls the number of selected
+generators as a function of the motion scale. This control matters
+because the number of labels is quadratic in the size of the set.
+
+\subsection{Escape from proper connected subgroups}
+
+Let $J$ denote $\mathrm{SO}(3)$ or $\mathrm{SO}^{0}(2,1)$.
+Both are connected simple Lie groups with trivial centre.
+In either case $\|g-h\|_{\mathrm{HS}}$ is an adjoint metric as in
+\cite[\S2.5]{BISG}. Indeed the Lie algebra is equivariantly
+isomorphic to $\bigwedge^2\mathbb R^3$ using the invariant quadratic
+form, and this is isomorphic to $\mathbb R^3$ using the volume form
+and the same quadratic form. Choose the corresponding basis.
+Write $H^{(\delta)}$ for the union of the closed $\delta$-balls
+centred in $H$.
+
+\begin{lemma}\label{lem:gap-escape}
+There exist $d_1,d_2>0$ such that for every sufficiently small
+$\varepsilon>0$ there is a symmetric set $T\subseteq J$ of
+$2\lceil\varepsilon^{-1/10}\rceil$ elements, all at distance less
+than $\varepsilon$ from $I$, whose uniform probability $\mu$ satisfies
+\begin{equation}\label{eq:gap-escape}
+ \mu^{*2n}(H^{(\delta)})\le\delta^{d_1},
+ \qquad n=\left\lfloor
+ d_2\frac{\log(1/\delta)}{\log(1/\varepsilon)}\right\rfloor
+\end{equation}
+for all sufficiently small $\delta>0$ and every proper connected
+closed subgroup $H<J$. In the noncompact case we can require in addition
+that the lifts of elements of $T$ near $I$ under
+$\mathrm{SL}_2(\mathbb R)\longrightarrow
+\mathrm{PSL}_2(\mathbb R)\simeq\mathrm{SO}^{0}(2,1)$ have
+Hilbert--Schmidt distance less than $\varepsilon$ from $I$.
+\end{lemma}
+
+\begin{proof}
+Write $\sigma=-1$ for the compact case and $\sigma=1$ for the other
+case, with invariant form $-\sigma x_0^2+x_1^2+x_2^2$.
+Choose a fixed large integer $b$ divisible by $3$.
+For $i=1,2$ let $A_i$ act on coordinates $(0,i)$ by
+\[
+ \frac1b\begin{pmatrix}
+ b+\sigma&\sigma\sqrt{2b+\sigma}\\
+ \sqrt{2b+\sigma}&b+\sigma
+ \end{pmatrix}
+\]
+and fix the remaining coordinate. These matrices belong to $J$.
+Take $b$ large enough that the operator norms of $A_i^{\pm1}$ are
+at most $\exp(10^{-4})$, which is possible since they tend to $I$.
+
+These matrices generate freely. Reduce $bA_i^{\pm1}$
+over the ring of integers of $\mathbb Q(\sqrt{2b+\sigma})$
+modulo a prime above $3$.
+Each reduction has rank one, with $(0,0)$ entry $\sigma$ and support
+inside its coordinate plane. Two consecutive factors with distinct
+indices have product with nonzero $(0,0)$ entry. Two identical factors
+also have nonzero product, since the square of this rank-one matrix is
+$2\sigma$ times the matrix. A product of rank-one matrices is nonzero
+whenever every adjacent product is nonzero, as follows by writing each
+as a column times a row. Thus a nonempty reduced word of length $r$,
+after multiplication by $b^r$, has nonzero reduction, whereas $b^r I$
+has zero reduction.
+
+There is a constant $C_0$ such that for every word $g\ne I$ of
+length at most $r\ge1$ in these letters and their inverses,
+\begin{equation}\label{eq:gap-height}
+ \|g-I\|_{\mathrm{HS}}\ge \exp(-C_0 r).
+\end{equation}
+In fact a nonzero entry of $b^r(g-I)$ is an algebraic integer whose
+conjugates have absolute values bounded by $\exp(O(r))$. Its field norm
+is a nonzero integer, giving \eqref{eq:gap-height}.
+
+Put $L=\lceil100\log(1/\varepsilon)\rceil$.
+The cubes $w^3$ of the $2^L$ positive words $w$ of length $L$
+freely generate a group. At any junction in a reduced word in these
+cubes and their inverses, fewer than $L$ letters cancel, since a
+cancellation of $L$ letters would identify the two underlying words.
+Indeed each maximal overlap at an original junction has length
+less than $L$ on either side. Removing all these overlaps leaves
+the middle copy of each word untouched, and the surviving adjacent
+letters at every junction do not cancel.
+All these matrices and their inverses have operator norm at most
+$R=\exp(3\cdot10^{-4}L)$. Partition the box $[-R,R]^9$ into boxes
+of side at most $a\varepsilon/R$ for a fixed small $a>0$.
+The number of boxes needed is at most
+\[
+ (1+2R^2/(a\varepsilon))^9\le \exp(0.1 L)
+\]
+for all large $L$, since $9(0.0006+0.01)<0.1$.
+One box contains at least $\exp(0.5 L)$ of the cubes.
+Choose one, $u_0$, in this box. For each other cube $u$ there,
+$\|u_0^{-1}u-I\|_{\mathrm{HS}}\le3a\varepsilon$,
+and the same bound holds for its inverse.
+The new generators $u_0^{-1}u$ freely generate, by the free basis
+change fixing $u_0$ and multiplying each other generator on the left
+by $u_0^{-1}$. Take $M=\lceil\varepsilon^{-1/10}\rceil$ of them
+and let $T$ consist of these generators and their inverses.
+Take $3a<1$. In the noncompact case further decrease $a$, if needed,
+using smoothness of the local inverse of the double covering at $I$.
+This gives the lift bound. Each element of $T$ has word length at most
+$6L$ in $A_1,A_2$.
+
+Every proper connected closed subgroup of $J$ has dimension at most
+two and is metabelian. Indeed its derived Lie algebra has dimension
+at most one, and the connected subgroup generated by the exponentials
+of this algebra is abelian and contains the commutator subgroup. Thus
+with $[x,y]=xyx^{-1}y^{-1}$, the word
+\[
+ W(x,y)=[[x,y],x[x,y]x^{-1}]
+\]
+is identically $I$ on $H\times H$.
+If $x,y\in H^{(\delta)}$ each have $T$-length at most $2n$, then
+\begin{equation}\label{eq:gap-word}
+ \|W(x,y)-I\|_{\mathrm{HS}}\le \delta\exp(C_1 nL)
+\end{equation}
+for a fixed $C_1$ and $n\ge1$, $\delta<1$.
+Indeed $x,y$ have operator norms at most $R^{4n}$ by their
+$A_i$-length bound $12nL$. The same exponential bound up to a factor
+of two applies to approximants in $H$. Inversion in $J$ is transpose
+conjugated by the diagonal form matrix, so the inverse approximants
+have the same error. Telescoping the fixed product defining $W$ proves
+\eqref{eq:gap-word}. If $W(x,y)\ne I$, its distance from $I$ is at
+least $\exp(-C_2 nL)$ by \eqref{eq:gap-height}.
+Since $L\le101\log(1/\varepsilon)$ for small $\varepsilon$,
+choosing $101(C_1+C_2)d_2<1$ forces $W(x,y)=I$ for $n$ as in
+\eqref{eq:gap-escape}.
+
+In a free group $W(x,y)=I$ implies $[x,y]=I$. In fact, if
+$z=[x,y]\ne I$, the commuting nonidentity elements $z$ and
+$xzx^{-1}$ have the same translation axis in the Cayley tree.
+Hence $x$ preserves the axis of $z$. Its stabilizer acts by
+translations, since the free action has neither fixed vertices
+nor edge inversions. This stabilizer is cyclic, and $x$ commutes
+with $z$. Now $yxy^{-1}=z^{-1}x$ is a nonidentity element preserving
+the same axis, so $y$ also preserves it. This contradicts
+$z\ne I$. Consequently all elements of $T$-length at most $2n$
+in $H^{(\delta)}$ commute pairwise. They lie in one cyclic group
+if any is nonidentity, so there are at most $4n+1$ such elements.
+Here the length of the $k$th power of a nontrivial word is at least
+$|k|$, by cyclic reduction.
+
+For completeness, every atom of the $2n$-step simple random walk
+on the free group of rank $M$ has mass at most
+$(\sqrt{2M-1}/M)^{2n}$. Orient its Cayley tree towards any fixed end,
+so each vertex has one parent and $2M-1$ children. The operator
+sending a function to its value at the parent has norm
+$\sqrt{2M-1}$ on $\ell^2$. Its sum with its adjoint is the adjacency
+operator. Divide by $2M$ and take the $2n$th power to get the bound.
+Thus for small $\varepsilon$ the mass in question is at most
+\[
+ (4n+1)(2/M)^n\le (4n+1)\varepsilon^{n/20}
+ \le \delta^{d_2/80}
+\]
+for all sufficiently small $\delta$ at fixed $\varepsilon$.
+The last inequality uses
+$n\ge(d_2/2)\log(1/\delta)/\log(1/\varepsilon)$ eventually.
+This proves the lemma with $d_1=d_2/80$.
+\end{proof}
+
+\subsection{Singular measures on the group and its quotients}
+
+\begin{lemma}\label{groupgap}
+Fix a compact set $D\subseteq J$. For small
+$\varepsilon$, the set $T$ from Lemma~\ref{lem:gap-escape} satisfies
+\begin{equation}\label{eq:gap-on-group}
+ \max_{t\in T}\|t_*\lambda-\lambda\|_{\mathrm{TV}}\ge 1
+\end{equation}
+for every Haar-singular probability $\lambda$ supported on $D$,
+where $t$ acts by left translation.
+\end{lemma}
+
+\begin{proof}
+Choose a compact neighbourhood $B$ of $D$.
+By \cite[Theorem~6.7]{BISG}, applied to $J,B,d_1,d_2$
+and \eqref{eq:gap-escape}, there is a $c>0$ and, for each
+sufficiently small $\varepsilon$, a finite-dimensional subspace
+$V\subseteq L^2(B)$ such that
+\[
+ \|\mu*f\|_{L^2(J)}\le \varepsilon^c \|f\|_{L^2(J)}
+ \qquad(f\in L^2(B)\ominus V).
+\]
+Here functions on $B$ are extended by zero. Fix such $\varepsilon$
+with $\varepsilon^c\le1/2$.
+
+Following the square-root smoothing argument in
+\cite[Proposition~5.1]{Slutsky}, let $h_j$ be the densities of
+$\lambda*\rho_j$ for an approximate identity of nonnegative
+probability densities supported in shrinking neighbourhoods of $I$.
+The functions $f_j=\sqrt{h_j}$ have norm one in $L^2(J)$ and
+eventually vanish off $B$. Moreover, $f_j\rightharpoonup0$.
+Indeed for any $v\in L^2(J)$ and $\eta>0$ choose a compact Haar-null
+set $E$ with $\lambda(E)>1-\eta$ and an open neighbourhood $U$ of
+$E$ with $\|1_U v\|_2<\eta$. For large $j$ we have
+$E\operatorname{supp}\rho_j\subseteq U$, so
+$|\langle f_j,v\rangle|\le\eta+\sqrt\eta\|v\|_2$.
+This proves the weak convergence. Hence the projections onto $V$
+tend to zero in norm and $\limsup_j\|\mu*f_j\|_2\le1/2$.
+For each $t\in T$ the square-root inequality and contraction under
+right convolution give
+\[
+ \|f_j(t^{-1}\cdot)-f_j\|_2^2
+ \le \|h_j(t^{-1}\cdot)-h_j\|_1
+ \le \|t_*\lambda-\lambda\|_{\mathrm{TV}} .
+\]
+Averaging the left side gives
+$2-2\langle\mu*f_j,f_j\rangle$, whose lower limit is at least one.
+This proves \eqref{eq:gap-on-group}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+For $S^2$ and $\mathbb H^2$, write $X=J/P$ with $P$ a compact
+point stabilizer. Lift $\nu$ to $J$ by putting Haar probability on
+each fibre. This operation is equivariant and contracts total
+variation. The lift is supported on the compact inverse image of $K$
+and is Haar-singular by the quotient integral formula. Thus
+\eqref{eq:gap-on-group} applies with $S=T$.
+
+For the punctured plane, project by $p:v\mapsto\{v,-v\}$ onto
+$Z=(\mathbb R^2\setminus\{0\})/\{\pm1\}$. The group
+$J\simeq\mathrm{PSL}_2(\mathbb R)$ acts transitively on $Z$ with
+stabilizer at $p((1,0))$ equal to the image of
+\[
+ u(r)=\begin{pmatrix}1&r\\0&1\end{pmatrix},
+ \qquad r\in\mathbb R .
+\]
+Write $u(r)$ also for its class. The projected probability
+$\bar\nu=p_*\nu$ is singular for the invariant area on $Z$, since
+the inverse image of the projection of a null set is contained in
+the union of that set and its negative.
+
+Let $a(p(v))$ be the class of the matrix with columns $v$ and
+$v^\perp/|v|^2$, where $v^\perp=(-v_2,v_1)$.
+This gives a smooth section of $J\to Z$. Write
+\[
+ t a(z)=a(tz)u(\beta(t,z)).
+\]
+Since $\beta$ is continuous and $\beta(I,z)=0$,
+$|\beta(t,z)|\le1/2$ for all $z\in p(K)$ and all $t$ sufficiently
+close to $I$. Lift probabilities on $Z$ by replacing $z$ with the
+distribution of $a(z)u(r)$ for $r$ uniform on $[-1,1]$. Denote this
+operation by $L$. The lift $L\bar\nu$ is supported on the fixed
+compact set $D=a(p(K))u([-1,1])$, and is Haar-singular since Haar
+measure disintegrates over $Z$ with Lebesgue measure along the
+$u(r)$ fibres. For $t$ sufficiently close to $I$,
+\[
+ \|t_*L\bar\nu-L\bar\nu\|_{\mathrm{TV}}
+ \le 1/2+\|t_*\bar\nu-\bar\nu\|_{\mathrm{TV}} .
+\]
+Indeed translating the uniform interval by $\beta$ costs at most
+$|\beta|$ in total variation, and $L$ contracts total variation.
+Apply \eqref{eq:gap-on-group} to $L\bar\nu$ and choose the lifts
+$S$ of $T$ near $I$ as in Lemma~\ref{lem:gap-escape}. They form a
+symmetric set by local uniqueness. Since $p$ intertwines the actions,
+the maximum displacement of $\nu$ under $S$ is at least $1/2$.
+This gives \eqref{eq:gap-singular} in all cases.
+The point displacement estimate follows from smoothness of each
+action on compact sets.
+\end{proof}
+
+\section{The torus for the affine plane}\label{sec:torus}
+
+In case (iii) fix an irrational $\alpha$ and let
+$\Gamma=\Z^2\rtimes\SL_2(\Z)$ act on $\T^2=\R^2/\Z^2$ by
+\[
+ (v,A)x=Ax+\alpha v\pmod{\Z^2}.
+\]
+Let $S$ be the symmetric generating set consisting of the two standard
+translations by $\alpha e_i$, the two elementary upper and lower
+unipotent matrices with off-diagonal entry one, and their inverses.
+Use normalized Haar measure on the torus.
+
+\begin{lemma}\label{torus}
+There exists $\eta>0$ for which \eqref{sing} holds for $S$ on the
+whole torus.
+\end{lemma}
+
+\begin{proof}
+We include the relative property~(T) argument for
+$(\Gamma,\Z^2)$ (cf.\ \cite{BHV}).
+Suppose there are singular probabilities $\nu_j$ whose maximum
+displacements tend to zero. Let $\lambda_j$ be a convex combination
+of all the translates of $\nu_j$ by $\Gamma$ with strictly positive
+weights. It is singular by countability and quasi-invariant by
+construction. On $L^2(\lambda_j)$ take the unitary representation
+\[
+ (\pi_j(g)f)(x)=
+ \sqrt{\frac{d(g_*\lambda_j)}{d\lambda_j}(x)}\,f(g^{-1}x).
+\]
+The unit vectors $\xi_j=\sqrt{d\nu_j/d\lambda_j}$ satisfy
+$\|\pi_j(g)\xi_j-\xi_j\|_2^2\le\|g_*\nu_j-\nu_j\|_{\TV}$, so they
+are almost invariant under every fixed group element. Yet $\pi_j$
+has no $\Z^2$-fixed unit vector $f$. Otherwise $|f|^2\lambda_j$ is
+invariant under a dense subgroup of translations, hence under all
+translations by testing on continuous functions. This contradicts
+singularity.
+
+To see the contradiction directly, let $\omega_j$ be the spectral
+probability of $\xi_j$ for the two commuting translation unitaries
+on the dual torus. It has no mass at zero because the spectral
+projection there is the projection onto the fixed space. Also
+\[
+ \int_{\T^2}\sum_{i=1}^2|e^{2\pi i x_i}-1|^2\,d\omega_j(x)
+       =\sum_{i=1}^2\|\pi_j(e_i,I)\xi_j-\xi_j\|_2^2\longrightarrow0.
+\]
+Thus it concentrates in every neighbourhood of zero. The spectral
+probability of $\pi_j(0,A)\xi_j$ is $(A^{-T})_*\omega_j$ by
+conjugation on $\Z^2$. It differs from $\omega_j$ in total variation
+by at most $2\|\pi_j(0,A)\xi_j-\xi_j\|_2$, by testing the spectral
+calculus against functions bounded by one.
+
+Map a nonzero point of the dual torus to the line spanned by its
+representative in $[-1/2,1/2)^2$. For each fixed $A^{-T}$ this map
+is equivariant in a punctured neighbourhood of zero. By concentration,
+any subsequential weak limit of the image probabilities on the
+compact projective line is $\SL_2(\Z)$-invariant. Each elementary
+unipotent forces such a probability to be a point mass at its fixed
+line, since on the complement it acts as a translation of the real
+line by one. Their fixed lines are distinct, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{absorb} for the affine plane]
+Apply Lemmas~\ref{torus} and \ref{compress} on the torus with
+$D=K=\T^2$. This fixes $C$ independently of the scale and allows
+any $k$. Choose $h>0$ so small that $C$ disjoint translates of
+$Q=[0,h)^2$ fit in $U$. Cover $P$ by finitely many translates
+of $Q$, then choose $k$ with $2^k C$ at least the number of translates.
+
+Identify $\T^2$ with $Q$ by multiplying its half-open representatives
+by $h$. Each generator on $Q$ acts piecewise by
+\[
+              x\longmapsto Ax+h\alpha v-hn,\qquad n\in\Z^2,
+\]
+where $n$ is chosen to land in $Q$. There are finitely many $n$
+since $Q$ is bounded. The regions where $n$ takes a given value
+are Borel, and each branch belongs to $G$. In particular, scaling
+the fundamental square changes only the translation term in the
+formula for a motion.
+Include in $F$ all these branch motions and all covering and packing
+translations and their inverses. Then for any $F$-invariant Borel
+null $Y$, the pullback of $Y\cap Q$ is Haar-null and invariant under
+$S$, since all branches preserve membership in $Y$ and $S$ is symmetric.
+Send $P\cap Y$ into labelled copies of $Q\cap Y$ as above, compress
+on the torus, and place the $C$ remaining copies in $U\cap Y$.
+Every word used expands into finitely many Borel branches in $G$.
+Enlarge $F$ by all possible composites. This still gives
+a finite list fixed before the choice of $Y$, as required.
+\end{proof}
+
+This proves the last case of Lemma~\ref{absorb} and completes
+the proofs of Theorems~\ref{main} and~\ref{uniform}.
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the
+proofs and prepared the manuscript. This version combines the Euclidean
+draft of December 25 with the extension to five actions of December 26.
+The accompanying finite checks concern label assignments, grid
+boundaries and matrix calculations.
+
+\clearpage
+\begin{thebibliography}{BISG}
+\raggedright
+\bibitem[BBW]{BBW}
+A. Bernshteyn, M. Bowen and F. Weilacher.
+Measurable matchings in unbalanced graphs.
+Preprint (2026).
+\href{https://arxiv.org/pdf/2606.11558v2}{arXiv:2606.11558v2}.
+
+\bibitem[BHV]{BHV}
+B. Bekka, P. de la Harpe and A. Valette.
+\emph{Kazhdan's Property (T)}. New Mathematical Monographs 11,
+Cambridge University Press, 2008.
+\href{https://doi.org/10.1017/CBO9780511542749}{doi:10.1017/CBO9780511542749}.
+
+\bibitem[BISG]{BISG}
+R. Boutonnet, A. Ioana and A. Salehi Golsefidy.
+Local spectral gap in simple Lie groups and applications.
+\emph{Invent. Math.} \textbf{208} (2017), 715--802.
+\href{https://doi.org/10.1007/s00222-016-0699-8}{doi:10.1007/s00222-016-0699-8}.
+Numbering from \href{https://arxiv.org/pdf/1503.06473v3}{arXiv:1503.06473v3}.
+
+\bibitem[D]{Dri}
+V. G. Drinfeld. Finitely-additive measures on $S^2$ and $S^3$,
+invariant with respect to rotations.
+\emph{Funct. Anal. Appl.} \textbf{18} (1984), 245--246.
+\href{https://doi.org/10.1007/BF01086166}{doi:10.1007/BF01086166}.
+
+\bibitem[GMP]{GMP}
+{\L}. Grabowski, A. M\'ath\'e and O. Pikhurko.
+Measurable equidecompositions for group actions with an expansion property.
+\emph{J. Eur. Math. Soc.} \textbf{24} (2022), 4277--4326.
+\href{https://doi.org/10.4171/JEMS/1189}{doi:10.4171/JEMS/1189}.
+See \href{https://arxiv.org/pdf/1601.02958v6}{arXiv:1601.02958v6},
+Example~1.9 and \S9, pp.~7 and 51.
+
+\bibitem[LN]{LN}
+R. Lyons and F. Nazarov. Perfect matchings as IID factors on
+non-amenable groups. \emph{European J. Combin.} \textbf{32}
+(2011), 1115--1125.
+
+\bibitem[Ma]{Mar}
+G. A. Margulis. Some remarks on invariant means.
+\emph{Monatsh. Math.} \textbf{90} (1980), 233--235.
+\href{https://doi.org/10.1007/BF01295368}{doi:10.1007/BF01295368}.
+
+\bibitem[M]{Marks}
+A. S. Marks.
+Measurable graph combinatorics.
+\emph{Proc. Int. Congr. Math. 2022}, vol.~3, EMS Press, 2023, 1488--1502.
+\href{https://doi.org/10.4171/ICM2022/157}{doi:10.4171/ICM2022/157}.
+See \href{https://math.berkeley.edu/~marks/papers/measurable_graph_comb.pdf}{author's version}, p.~10.
+
+\bibitem[S]{Slutsky}
+K. Slutsky. The Borel Ruziewicz problem.
+Preprint, 18 November 2026.
+\href{https://arxiv.org/pdf/2611.24066v1}{arXiv:2611.24066v1}.
+See also \href{https://hexagonmath.org/abs/2611.00309}{Hexagon 2611.00309},
+12 November 2026. Numbering follows the arXiv version.
+
+\bibitem[Su]{Sul}
+D. Sullivan. For $n>3$ there is only one finitely additive rotationally
+invariant measure on the $n$-sphere defined on all Lebesgue measurable
+subsets. \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{4} (1981), 121--123.
+\href{https://doi.org/10.1090/S0273-0979-1981-14880-1}{doi:10.1090/S0273-0979-1981-14880-1}.
+
+\end{thebibliography}
+\end{document}

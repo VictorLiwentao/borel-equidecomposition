@@ -1,36 +1,47 @@
-# Borel equidecomposition
+# Borel equidecomposition and the absorption of null sets
 
-**Wentao Li and ChatGPT (OpenAI)** · December 25–26, 2026
+**Wentao Li and ChatGPT (OpenAI)** · First draft December 25, 2026 · Revised December 26, 2026
 
-[Euclidean paper](euclidean/paper.pdf) · [Five geometric actions](five-actions/paper.pdf) · [Proof checks](five-actions/CHECKS.md) · [BibTeX](citation.bib)
+[**Read the paper**](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Proof guide](paper/README.md) · [BibTeX](citation.bib) · [Earlier drafts](#version-history)
 
-**Can two bounded Borel sets in three-dimensional space with equal volume and nonempty interior be cut into finitely many matching Borel pieces?**
+**Can you cut a ball into finitely many Borel pieces and reassemble them into a cube of the same volume using only rotations and translations?**
 
-The first manuscript proposes an affirmative answer in every Euclidean dimension $d\ge 3$. Each piece moves by an orientation-preserving isometry. The second manuscript extends the argument to all five settings of [Grabowski, Máthé and Pikhurko, Example 1.9 and §9](https://arxiv.org/pdf/1601.02958v6#page=51).
+The paper gives a proposed affirmative answer for any two bounded Borel sets of equal volume with nonempty interior in Euclidean dimension $d\ge 3$. The pieces cover every point of each set.
 
-| Manuscript | Scope | Files |
-|---|---|---|
-| December 25 · Euclidean spaces | The original three-dimensional question and all higher dimensions | [PDF](euclidean/paper.pdf) · [Source](euclidean/paper.tex) · [Proof guide](euclidean/README.md) |
-| December 26 · Five geometric actions | Euclidean, spherical, affine planar, punctured planar and hyperbolic settings | [PDF](five-actions/paper.pdf) · [Source](five-actions/paper.tex) · [Allowed maps](five-actions/README.md) |
+## Results
 
-## The proof idea
+| Statement | Scope |
+|---|---|
+| **Corollary 1.1** | The Euclidean question, including dimension three. Sections 1–4 give the full argument for this case. |
+| **Theorem A** | A classification for all five actions in [Grabowski, Máthé and Pikhurko, Example 1.9 and §9](https://arxiv.org/pdf/1601.02958v6#page=51). The sets have compact closure and finitely many translates cover a nonempty open set. |
+| **Theorem B** | Under common covering bounds, one finite list of motions works for all eligible pairs. The Borel pieces may depend on the pair. |
 
-A measurable equidecomposition gives a Borel matching away from two sets of measure zero. Those exceptional sets can still be uncountable. The main step is to absorb them using finitely many motions while keeping each piece Borel. A Borel Schröder–Bernstein argument then gives an exact matching, including every exceptional point.
+The five settings are Euclidean space, the sphere, the affine plane, the punctured plane and hyperbolic space. The affine plane allows integer linear maps of determinant one and translations. The question for planar rigid motions alone lies outside these results.
 
-The planar case in the second manuscript permits translations and integer linear maps of determinant one. It does not establish equidecomposition by planar rigid motions alone.
+## Proof idea
+
+A measurable matching leaves two null sets that can have different cardinalities. The proof enlarges both exceptional sets using the same countable group of motions. It then compresses labelled copies of the resulting null set and places the remaining copies in disjoint regions. This produces injections in both directions. A Borel Schröder–Bernstein argument finishes the matching using finitely many motions.
 
 ## Verification
 
-Both manuscripts are proposed written proofs. Neither has been formalized in Lean. The [Python checks](five-actions/check.py) cover finite label assignments, matrix identities and inequalities used in the construction. The analytic arguments and the passage to all Borel sets are in the manuscripts.
+The manuscript contains written proofs. No Lean verification is claimed. The [proof guide](paper/README.md) separates the Euclidean argument from the extensions and lists the steps checked by finite examples.
 
 ```sh
 python3 verify_papers.py
 ```
 
-With Python 3.10+ and pdfLaTeX this checks the file hashes, runs the finite tests and rebuilds both PDFs in temporary directories. Pass `--no-tex` to skip compilation.
+With Python 3.10+ and pdfLaTeX, this checks file hashes, runs the finite tests and rebuilds all three PDFs in temporary directories. Use `--no-tex` to skip compilation.
 
-## Citation and provenance
+## Version history
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments and manuscripts. Cite the paper covering the action you use. The original files remain in the [Euclidean](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-equidecomposition) and [five-action](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-five-actions) research folders.
+| Date | Version | Files |
+|---|---|---|
+| Dec 26, 2026 | **Unified manuscript** · preferred citation | [PDF](paper/paper.pdf) · [Source](paper/paper.tex) |
+| Dec 26, 2026 | Five geometric actions | [PDF](five-actions/paper.pdf) · [Source](five-actions/paper.tex) · [Checks](five-actions/CHECKS.md) |
+| Dec 25, 2026 | Original Euclidean argument | [PDF](euclidean/paper.pdf) · [Source](euclidean/paper.tex) · [Notes](euclidean/README.md) |
+
+Both earlier drafts are preserved in the [original release](https://github.com/VictorLiwentao/borel-equidecomposition/tree/e58cc40e4c2999b66c08a79f0fc161db3cf1db31). The first research folders remain available in the math repository for the [Euclidean](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-equidecomposition) and [five-action](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-five-actions) drafts.
+
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments and prepared the manuscript.
 
 [Original problem record](euclidean/target.json) · [Research catalogue](https://github.com/VictorLiwentao/math) · [Apache 2.0](LICENSE)

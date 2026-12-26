@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite the relevant paper. BibTeX entries are provided in citation.bib."
-title: "Borel equidecomposition in Euclidean dimension three and higher"
+message: "Please cite the unified manuscript. Entries for both earlier drafts remain in citation.bib."
+title: "Borel equidecomposition and the absorption of null sets"
 authors:
   - family-names: Li
     given-names: Wentao
   - name: "ChatGPT (OpenAI)"
 repository-code: "https://github.com/VictorLiwentao/borel-equidecomposition"
 license: Apache-2.0
-abstract: "The manuscripts address Borel equidecomposition by rigid motions in Euclidean dimension at least three and its extension to five geometric actions."
+abstract: "A proposed classification of Borel equidecompositions for five geometric actions, including a direct proof for Euclidean space in dimension three and higher."
 keywords:
   - Borel equidecomposition
   - descriptive set theory
@@ -18,8 +18,8 @@ preferred-citation:
     - family-names: Li
       given-names: Wentao
     - name: "ChatGPT (OpenAI)"
-  title: "Borel equidecomposition in Euclidean dimension three and higher"
+  title: "Borel equidecomposition and the absorption of null sets"
   year: 2026
-  date-released: 2026-12-25
-  url: "https://github.com/VictorLiwentao/borel-equidecomposition/blob/main/euclidean/paper.pdf"
-  notes: "Research manuscript."
+  date-released: 2026-12-26
+  url: "https://github.com/VictorLiwentao/borel-equidecomposition/blob/main/paper/paper.pdf"
+  notes: "Unified manuscript. First draft December 25, 2026. Revised December 26, 2026."

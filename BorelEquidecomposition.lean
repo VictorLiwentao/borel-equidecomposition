@@ -1,0 +1,5 @@
+module
+
+public import BorelEquidecomposition.Upgrade
+public import BorelEquidecomposition.LocalPacking
+public import BorelEquidecomposition.Bridges

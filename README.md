@@ -24,7 +24,14 @@ A measurable matching leaves two null sets that can have different cardinalities
 
 ## Verification
 
-The manuscript contains written proofs. No Lean verification is claimed. The [proof guide](paper/README.md) separates the Euclidean argument from the extensions and lists the steps checked by finite examples.
+**Lean 4 formalization in progress.** The [three-dimensional statement](BorelEquidecomposition/Bridges.lean#L30) still requires two analytic inputs. The [measurable matching proof](BorelEquidecomposition/Matching.lean#L21) and the [repair of null sets](BorelEquidecomposition/Repair.lean#L123) are formalized. See the [verification guide](VERIFICATION.md) for the exact scope and [Lean's output](verification/audit.log#L74) for the hypotheses.
+
+```sh
+lake exe cache get
+bash verify.sh
+```
+
+The [paper guide](paper/README.md) describes the separate manuscript and finite example checks.
 
 ```sh
 python3 verify_papers.py

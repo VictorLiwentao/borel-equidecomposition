@@ -1,0 +1,150 @@
+def BorelEquidecomposition.Partition.{u_1, u_2} : {G : Type u_1} →
+  {X : Type u_2} → [inst : Group G] → [MulAction G X] → [MeasurableSpace X] → Finset G → Set X → Set X → Prop :=
+fun {G} {X} [Group G] [MulAction G X] [MeasurableSpace X] W A B =>
+  ∃ D,
+    (∀ (i : ↥W), MeasurableSet (D i)) ∧
+      Pairwise (Function.onFun Disjoint D) ∧
+        ⋃ i, D i = A ∧ Pairwise (Function.onFun Disjoint fun i => ↑i • D i) ∧ ⋃ i, ↑i • D i = B
+def BorelEquidecomposition.CompletionPartition.{u_1, u_2} : {G : Type u_1} →
+  {X : Type u_2} →
+    [inst : Group G] →
+      [MulAction G X] → [inst : MeasurableSpace X] → MeasureTheory.Measure X → Finset G → Set X → Set X → Prop :=
+fun {G} {X} [Group G] [MulAction G X] [MeasurableSpace X] μ W A B =>
+  ∃ D,
+    (∀ (i : ↥W), MeasureTheory.NullMeasurableSet (D i) μ) ∧
+      Pairwise (Function.onFun Disjoint D) ∧
+        ⋃ i, D i = A ∧ Pairwise (Function.onFun Disjoint fun i => ↑i • D i) ∧ ⋃ i, ↑i • D i = B
+def BorelEquidecomposition.ConullMatch.{u_1, u_2} : {G : Type u_1} →
+  {X : Type u_2} →
+    [inst : Group G] →
+      [MulAction G X] → [inst : MeasurableSpace X] → MeasureTheory.Measure X → Finset G → Set X → Set X → Prop :=
+fun {G} {X} [Group G] [MulAction G X] [MeasurableSpace X] μ W A B =>
+  ∃ A₀ B₀, A₀ ⊆ A ∧ B₀ ⊆ B ∧ MeasurableSet A₀ ∧ MeasurableSet B₀ ∧ μ (A \ A₀) = 0 ∧ μ (B \ B₀) = 0 ∧ Equidec W A₀ B₀
+def BorelEquidecomposition.Domain.{u_2, u_3} : {X : Type u_2} →
+  [MetricSpace X] → (G : Type u_3) → [inst : Group G] → [MulAction G X] → Set X → Prop :=
+fun {X} [MetricSpace X] G [Group G] [MulAction G X] A => IsCompact (closure A) ∧ ∃ T, (interior (motions T A)).Nonempty
+@[reducible] def BorelEquidecomposition.Direct : ℕ → Type :=
+fun d => ↥(directSubgroup d)
+def BorelEquidecomposition.directSubgroup : (d : ℕ) → Subgroup (Rn d ≃ᵃⁱ[ℝ] Rn d) :=
+fun d => { carrier := {g | LinearEquiv.det g.linear = 1}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+def BorelEquidecomposition.FixedGap.{u_2, u_3} : {E : Type u_2} →
+  [inst : MeasurableSpace E] → (G : Type u_3) → [inst_1 : Group G] → [MulAction G E] → MeasureTheory.Measure E → Prop :=
+fun {E} [MeasurableSpace E] G [Group G] [MulAction G E] μ => ∃ S, S.Nonempty ∧ ∃ η, 0 < η ∧ TvGap S Set.univ μ η
+def BorelEquidecomposition.TvGap.{u_1, u_2} : {G : Type u_1} →
+  {X : Type u_2} →
+    [inst : Group G] →
+      [MulAction G X] → [inst : MeasurableSpace X] → Finset G → Set X → MeasureTheory.Measure X → ℝ → Prop :=
+fun {G} {X} [Group G] [MulAction G X] [MeasurableSpace X] S K m η =>
+  ∀ (ν : MeasureTheory.Measure X) [inst_3 : MeasureTheory.IsProbabilityMeasure ν],
+    ν.MutuallySingular m →
+      ν Kᶜ = 0 →
+        ∃ g ∈ S,
+          η ≤
+            (ν.toSignedMeasure - (MeasureTheory.Measure.map (fun x => g • x) ν).toSignedMeasure).totalVariation.real
+              Set.univ
+def BorelEquidecomposition.ExpansionPrinciple.{u_1, u_2} : (G : Type u_1) →
+  {X : Type u_2} →
+    [inst : Group G] →
+      [MulAction G X] → [inst : MeasurableSpace X] → [MetricSpace X] → MeasureTheory.Measure X → Prop :=
+fun G {X} [Group G] [MulAction G X] [MeasurableSpace X] [MetricSpace X] μ =>
+  ∀ (P : Set X), IsCompact P → (interior P).Nonempty → DomainExpansion G μ P
+def BorelEquidecomposition.DomainExpansion.{u_2, u_3} : {X : Type u_2} →
+  [inst : MeasurableSpace X] →
+    (G : Type u_3) → [inst_1 : Group G] → [MulAction G X] → MeasureTheory.Measure X → Set X → Prop :=
+fun {X} [MeasurableSpace X] G [Group G] [MulAction G X] μ P =>
+  ∀ (θ : ℝ),
+    0 < θ → θ < 1 → ∃ R, ∀ E ⊆ P, MeasurableSet E → min ((1 - θ) * μ.real P) (μ.real E / θ) ≤ μ.real (P ∩ motions R E)
+def BorelEquidecomposition.MatchingPrinciple.{u_1, u_2} : (G : Type u_1) →
+  {X : Type u_2} → [inst : Group G] → [MulAction G X] → [inst : MeasurableSpace X] → MeasureTheory.Measure X → Prop :=
+fun G {X} [Group G] [MulAction G X] [MeasurableSpace X] μ =>
+  ∀ (W : Finset G) (A B : Set X),
+    (∀ g ∈ W, g⁻¹ ∈ W) →
+      MeasurableSet A →
+        MeasurableSet B →
+          0 < μ A → μ A ≠ ⊤ → μ A = μ B → NeighbourExpansion μ W A B → NeighbourExpansion μ W B A → ConullMatch μ W A B
+def BorelEquidecomposition.NeighbourExpansion.{u_1, u_2} : {G : Type u_1} →
+  {X : Type u_2} →
+    [inst : Group G] →
+      [MulAction G X] → [inst : MeasurableSpace X] → MeasureTheory.Measure X → Finset G → Set X → Set X → Prop :=
+fun {G} {X} [Group G] [MulAction G X] [MeasurableSpace X] μ W A B =>
+  ∀ E ⊆ A, MeasurableSet E → 2 * μ.real E ≤ μ.real (B ∩ motions W E) ∨ μ.real B / 2 < μ.real (B ∩ motions W E)
+BorelEquidecomposition.matchingPrinciple.{u_1, u_2} (G : Type u_1) {X : Type u_2} [Group G] [MulAction G X]
+  [MeasurableSpace X] [MeasurableConstSMul G X] [MeasurableEq X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.SMulInvariantMeasure G X μ] : MatchingPrinciple G μ
+BorelEquidecomposition.Euclidean.three (gap : FixedGap (Direct 3) MeasureTheory.volume)
+  (expansion : ∃ P, IsCompact P ∧ (interior P).Nonempty ∧ DomainExpansion (Direct 3) MeasureTheory.volume P)
+  (A B : Set (Rn 3)) (ha : MeasurableSet A) (hb : MeasurableSet B) (ba : Bornology.IsBounded A)
+  (bb : Bornology.IsBounded B) (oa : (interior A).Nonempty) (ob : (interior B).Nonempty)
+  (eq : MeasureTheory.volume A = MeasureTheory.volume B) : ∃ W, Partition W A B
+BorelEquidecomposition.Euclidean.uniform_of_one_domain {d : ℕ} (hd : 3 ≤ d)
+  (hg : FixedGap (Direct d) MeasureTheory.volume) {P : Set (Rn d)} (hp : IsCompact P) (hi : (interior P).Nonempty)
+  (he : DomainExpansion (Direct d) MeasureTheory.volume P) : UniformConclusion (Direct d) MeasureTheory.volume
+BorelEquidecomposition.Euclidean.euclidean_of_inputs {d : ℕ} (hd : 3 ≤ d)
+  (hg : FixedGap (Direct d) MeasureTheory.volume) (he : ExpansionPrinciple (Direct d) MeasureTheory.volume) :
+  (∀ (A B : Set (Rn d)),
+      MeasurableSet A →
+        MeasurableSet B →
+          Bornology.IsBounded A →
+            Bornology.IsBounded B →
+              (interior A).Nonempty →
+                (interior B).Nonempty → MeasureTheory.volume A = MeasureTheory.volume B → ∃ W, Partition W A B) ∧
+    ∀ (R ρ : ℝ),
+      0 < ρ →
+        ∃ W,
+          ∀ (A B : Set (Rn d)),
+            MeasurableSet A →
+              MeasurableSet B →
+                A ⊆ Metric.closedBall 0 R →
+                  B ⊆ Metric.closedBall 0 R →
+                    (∃ a, Metric.ball a ρ ⊆ A) →
+                      (∃ b, Metric.ball b ρ ⊆ B) → MeasureTheory.volume A = MeasureTheory.volume B → Partition W A B
+BorelEquidecomposition.Euclidean.classification_of_inputs {d : ℕ} (hd : 3 ≤ d)
+  (hg : FixedGap (Direct d) MeasureTheory.volume) (he : ExpansionPrinciple (Direct d) MeasureTheory.volume)
+  {A B : Set (Rn d)} (ha : MeasurableSet A) (hb : MeasurableSet B) (da : Domain (Direct d) A) :
+  (∃ W, Partition W A B) ↔ Domain (Direct d) B ∧ MeasureTheory.volume A = MeasureTheory.volume B
+BorelEquidecomposition.Euclidean.upgrade {d : ℕ} (hd : 3 ≤ d) (hg : FixedGap (Direct d) MeasureTheory.volume)
+  {A B : Set (Rn d)} (ha : MeasurableSet A) (hb : MeasurableSet B) (da : Domain (Direct d) A)
+  (db : Domain (Direct d) B) : (∃ W, CompletionPartition MeasureTheory.volume W A B) ↔ ∃ W, Partition W A B
+BorelEquidecomposition.Euclidean.of_measurable_partition {d : ℕ} (hd : 3 ≤ d)
+  (hg : FixedGap (Direct d) MeasureTheory.volume) {A B : Set (Rn d)} (ha : MeasurableSet A) (hb : MeasurableSet B)
+  (a : Bornology.IsBounded A) (b : Bornology.IsBounded B) (oa : (interior A).Nonempty) (ob : (interior B).Nonempty)
+  (hm : ∃ W, CompletionPartition MeasureTheory.volume W A B) : ∃ W, Partition W A B
+'BorelEquidecomposition.Equidec.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Partition.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Partition.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.CompletionPartition.conull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.CompletionPartition.ofIndexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.schroederBernstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.PM.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.PM.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.PM.reroute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.PM.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.PM.editLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.PM.price_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.matchingPrinciple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.uniform_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.uniform_ball_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.uniform_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.classification_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.DomainExpansion.of_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.DomainExpansion.all_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.TvGap.testGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.continuous_field_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.local_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Compression.compressInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.foldCompress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.local_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Centres.uniform_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Centres.oneCentre_of_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Centres.Inputs.fixedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.FixedGap.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.absorption_of_smallGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.conjugate_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Direct.preservesVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.uniform_of_one_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.euclidean_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.classification_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelEquidecomposition.Euclidean.of_measurable_partition' depends on axioms: [propext, Classical.choice, Quot.sound]

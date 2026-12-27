@@ -45,6 +45,8 @@ bash verify.sh
 
 For the additional Nanoda check, run `bash verify.sh --nanoda` with `leanexport` and `nanoda_bin` available. See the [verification guide](VERIFICATION.md#reproduce-the-checks) for details.
 
+[Challenge.lean](Challenge.lean) states the four Euclidean results using only Mathlib. [Solution.lean](Solution.lean) proves these statements from the library, and [formalization.yaml](formalization.yaml) records the scope, sources and authorship. See [Compare the statements](VERIFICATION.md#compare-the-statements).
+
 The separate [manuscript checks](paper/README.md#reproducible-checks) run with `python3 verify_papers.py`. They verify checksums, test the finite examples and rebuild the three PDFs. Use `--no-tex` to skip compilation.
 
 ## Version history
@@ -59,6 +61,6 @@ The separate [manuscript checks](paper/README.md#reproducible-checks) run with `
 
 The earlier Euclidean and five-action drafts are preserved in the [original release](https://github.com/VictorLiwentao/borel-equidecomposition/tree/e58cc40e4c2999b66c08a79f0fc161db3cf1db31). The first research folders remain available in the math repository for the [Euclidean](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-equidecomposition) and [five-action](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-five-actions) drafts.
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments and prepared the manuscript. OpenAI coding agents formalized the Euclidean results in Lean.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments and prepared the manuscript. OpenAI coding agents formalized the Euclidean results in Lean. `Challenge.lean`, `Solution.lean` and the metadata were written with Claude Code.
 
 [Original problem record](euclidean/target.json) · [Research catalogue](https://github.com/VictorLiwentao/math) · [Apache 2.0](LICENSE)

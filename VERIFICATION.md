@@ -91,4 +91,12 @@ bash verify.sh
 
 The script builds the library, compares the [definitions, signatures and axiom dependencies](verification/audit.log) with the recorded output and runs [kernel replay](verification/replay.log) on the project modules. For an additional check, run `bash verify.sh --nanoda` with `leanexport` and `nanoda_bin` available on the toolchain path. It exports the dependency closure of every `#print axioms` target in [Audit.lean](Audit.lean). The [Nanoda configuration](nanoda.json) allows only `propext`, `Classical.choice` and `Quot.sound`. See the [checker output](verification/nanoda.log).
 
+### Compare the statements
+
+[Challenge.lean](Challenge.lean) contains the definitions and the compared theorems without proofs and imports only Mathlib. The build therefore reports `sorry` for that file. [Solution.lean](Solution.lean) proves the same statements from the library. On Linux with bubblewrap, `lake comparator` checks that the statements and definitions agree and that the proofs use only the three permitted axioms.
+
+`lake env lean verification/Compared.lean` checks the axiom dependencies of every declaration in the project modules, including private ones.
+
+### Manuscript files
+
 The [manuscript checks](verify_papers.py) are separate. They validate file checksums, rebuild the PDFs and run finite examples. The Lean sources were developed by OpenAI coding agents for this project.

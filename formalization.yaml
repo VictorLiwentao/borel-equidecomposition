@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Borel equidecomposition in Euclidean space of dimension at least three"
+  description: >-
+    Let d >= 3. Any two bounded Borel sets in R^d with nonempty interiors and equal volume can
+    be partitioned into finitely many Borel pieces that correspond under orientation-preserving
+    rigid motions. Both partitions are exact, so no null set is left over, and no condition is
+    imposed on the boundaries. Grabowski, Máthé and Pikhurko proved this with Lebesgue
+    measurable pieces and asked whether Borel pieces suffice. Marks records the question for
+    d = 3. The formalization also proves that one finite set of motions works for all pairs of
+    equal volume that lie in a fixed ball and each contain a ball of a fixed positive radius.
+    More generally, fix a compact set K with nonempty interior and a finite set T of motions.
+    Then one finite set of motions works for all pairs of Borel subsets of K of equal volume
+    whose copies under T cover K. Finally, call a set admissible if its closure is compact and
+    finitely many copies of it under motions cover a nonempty open set. An admissible Borel set
+    A is equidecomposable with a Borel set B exactly when B is admissible and has the same
+    volume as A. The proof shows existence and gives no bound for the number of pieces. Rigid
+    motions of the plane are not covered.
+  authors: [Wentao Li]
+  responsible_maintainers: [Wentao Li]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.LO, math.MG, math.DS]
+  msc2020: [03E15, 28A05, 37A15, 43A07, 52B45]
+
+sources:
+  - title: "Borel equidecomposition and the absorption of null sets"
+    authors: [Wentao Li, ChatGPT (OpenAI)]
+    type: paper
+    relationship: formalizes
+    location: https://github.com/VictorLiwentao/borel-equidecomposition/blob/2fbfe749f331154be07af3f26158b693506978ef/paper/paper.pdf
+    author_endorsement: participated
+    note: >-
+      Unrefereed manuscript of December 26, 2026. Theorem 1.1 and the Euclidean cases of
+      Theorems A and B state the results compared here.
+  - title: "Measurable equidecompositions for group actions with an expansion property"
+    authors: [Łukasz Grabowski, András Máthé, Oleg Pikhurko]
+    type: paper
+    relationship: background
+    id: "doi:10.4171/JEMS/1189"
+    location: https://doi.org/10.4171/JEMS/1189
+    note: >-
+      Proves the results with Lebesgue measurable pieces and asks for Borel pieces in
+      Section 9.
+  - title: "Measurable graph combinatorics"
+    authors: [Andrew S. Marks]
+    type: paper
+    relationship: background
+    id: "doi:10.4171/ICM2022/157"
+    location: https://doi.org/10.4171/ICM2022/157
+    note: >-
+      Records the question in dimension three after Theorem 4.1.
+  - title: "The Borel Ruziewicz problem"
+    authors: [Konstantin Slutsky]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2611.24066"
+    location: https://arxiv.org/abs/2611.24066
+    note: >-
+      Source of the bounded Borel flow on null sets and of the displacement of singular
+      probabilities by rotations about two centres. The manuscript and the Lean proof adapt
+      these arguments.
+  - title: "Borel circle squaring"
+    authors: [Andrew S. Marks, Spencer T. Unger]
+    type: paper
+    relationship: background
+    id: "doi:10.4007/annals.2017.186.2.4"
+    location: https://doi.org/10.4007/annals.2017.186.2.4
+    note: >-
+      Borel equidecomposition by translations for sets with small boundary, in every
+      dimension.
+  - title: "Perfect matchings as IID factors on non-amenable groups"
+    authors: [Russell Lyons, Fedor Nazarov]
+    type: paper
+    relationship: background
+    id: "arXiv:0911.0092"
+    location: https://arxiv.org/abs/0911.0092
+    note: >-
+      The matching method for expanding graphs.
+  - title: "Some remarks on invariant means"
+    authors: [G. A. Margulis]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/BF01295368"
+    location: https://doi.org/10.1007/BF01295368
+    note: >-
+      Uniqueness of rotation-invariant means on spheres of higher dimension.
+  - title: "Finitely additive measures on S2 and S3, invariant with respect to rotations"
+    authors: [V. G. Drinfel'd]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/BF01086166"
+    location: https://doi.org/10.1007/BF01086166
+    note: >-
+      The uniqueness of invariant means on the two-sphere, where the spectral gap originates.
+      The library contains its own proof of a spectral gap.
+
+status:
+  scope: >-
+    The four compared theorems cover every dimension d >= 3 and orientation-preserving rigid
+    motions of R^d. They are both parts of Theorem 1.1 and the Euclidean cases of Theorems A and
+    B of the manuscript. The library proves the spectral gap on the two-sphere, the matching
+    theorem and the repair of null sets, and assumes none of them. The manuscript also treats
+    spheres, the affine plane, the punctured plane and hyperbolic spaces. Those cases are not
+    formalized. The theorems say nothing about rigid motions of the plane. The pieces are shown
+    to exist, with no algorithm and no bound for their number.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI coding agents
+      tool_setup: Lean 4.35.0, Mathlib, the Lean kernel replay tool leanchecker and Nanoda.
+      prompting_notes: >-
+        Wentao Li initiated the investigation. ChatGPT developed the arguments and prepared the
+        manuscript. OpenAI coding agents formalized the Euclidean results.
+    - method: agent
+      models: [Claude Opus 5.6]
+      framework: Claude Code
+      tool_setup: Lean 4.35.0, Mathlib, Lake Comparator and the Palomar preflight workflow.
+      prompting_notes: >-
+        Wentao Li requested a package for the Palomar Registry. The agent wrote Challenge.lean,
+        Solution.lean, the audit of all project declarations and this metadata.
+  notes: >-
+    The manuscript credits Wentao Li and ChatGPT (OpenAI). AI agents wrote the proofs and the
+    Lean code at the request of Wentao Li.
+
+fidelity:
+  divergences: >-
+    A decomposition is indexed by a finite set of motions, with one piece for each motion.
+    Pieces moved by the same motion can be joined, and pieces may be empty. The library states
+    the results for the group of orientation-preserving isometries acting on R^d, and Lean
+    proves that the notions agree. The Lean proof does not follow the manuscript at every step.
+    It reaches dimensions above three by induction on the dimension, proves the matching theorem
+    directly, and uses overlapping balls in place of half-open cubes.
+
+review:
+  status: self-assessed
+  notes: >-
+    Wentao Li read the main theorem statements against the paper. The proofs were checked only
+    by Lean. The statements in Challenge.lean were written by an AI agent, and Lean proves that
+    they follow from the library theorems. The axiom audit visits every declaration of the
+    project modules, including private ones, and all of their dependencies. No independent
+    mathematician has reviewed the manuscript or the formalization.
+
+alignment:
+  namespace: EuclideanEquidecomposition
+  statements:
+    - source: "Theorem 1.1, existence"
+      lean: EuclideanEquidecomposition.borel_equidecomposition
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, common motions"
+      lean: EuclideanEquidecomposition.common_motions
+      module: Solution
+      status: proved
+    - source: "Theorem A, Euclidean case"
+      lean: EuclideanEquidecomposition.classification
+      module: Solution
+      status: proved
+    - source: "Theorem B, Euclidean case"
+      lean: EuclideanEquidecomposition.uniform_motions
+      module: Solution
+      status: proved

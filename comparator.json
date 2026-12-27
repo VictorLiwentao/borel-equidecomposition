@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EuclideanEquidecomposition.borel_equidecomposition",
+    "EuclideanEquidecomposition.common_motions",
+    "EuclideanEquidecomposition.classification",
+    "EuclideanEquidecomposition.uniform_motions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -17,9 +17,8 @@ preferred-citation:
   authors:
     - family-names: Li
       given-names: Wentao
-    - name: "ChatGPT (OpenAI)"
   title: "Borel equidecomposition and the absorption of null sets"
   year: 2026
-  date-released: 2026-12-26
+  date-released: 2026-12-27
   url: "https://github.com/VictorLiwentao/borel-equidecomposition/blob/main/paper/paper.pdf"
-  notes: "Unified manuscript. First draft December 25, 2026. Revised December 26, 2026."
+  notes: "First draft December 25, 2026. Hexagon edition revised December 27, 2026. Euclidean results formalized in Lean 4. AI contributions are detailed in the manuscript."

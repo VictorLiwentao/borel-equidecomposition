@@ -1,6 +1,6 @@
 # Borel equidecomposition and the absorption of null sets
 
-**Wentao Li and ChatGPT (OpenAI)** · First draft December 25, 2026 · Revised December 26, 2026
+**Wentao Li** · First draft December 25, 2026 · Revised December 27, 2026
 
 [**Paper**](paper/paper.pdf) · [**Lean proof**](BorelEquidecomposition/AllDimensions.lean#L52) · [Verification guide](VERIFICATION.md) · [LaTeX](paper/paper.tex) · [BibTeX](citation.bib) · [Version history](#version-history)
 
@@ -12,15 +12,15 @@ The [original question in three dimensions](BorelEquidecomposition/Explicit.lean
 
 | Paper | Statement | Verified in Lean |
 |---|---|---|
-| [Theorem 1.1](paper/paper.tex#L83) | Exact Borel equidecomposition and the common finite list of motions | [Both parts, all $d\ge 3$](BorelEquidecomposition/AllDimensions.lean#L52) |
-| [Theorem A](paper/paper.tex#L155) | Classification for sets with compact closure and finitely many translates covering a nonempty open set | [Euclidean case](BorelEquidecomposition/AllDimensions.lean#L45) |
-| [Theorem B](paper/paper.tex#L169) | One finite list of motions under common covering bounds | [Euclidean case](BorelEquidecomposition/AllDimensions.lean#L41) |
+| [Theorem 1.1](paper/paper.tex#L94) | Exact Borel equidecomposition and the common finite list of motions | [Both parts, all $d\ge 3$](BorelEquidecomposition/AllDimensions.lean#L52) |
+| [Theorem A](paper/paper.tex#L169) | Classification for sets with compact closure and finitely many translates covering a nonempty open set | [Euclidean case](BorelEquidecomposition/AllDimensions.lean#L45) |
+| [Theorem B](paper/paper.tex#L190) | One finite list of motions under common covering bounds | [Euclidean case](BorelEquidecomposition/AllDimensions.lean#L41) |
 
 The paper treats [five geometric actions](https://arxiv.org/pdf/1601.02958v6#page=51). The sphere, affine plane, punctured plane and hyperbolic space remain outside the formalization. The affine plane allows integer linear maps of determinant one and translations. The question for planar rigid motions alone lies outside these results.
 
 ## Proof idea
 
-A [matching](BorelEquidecomposition/Matching.lean#L21) that works almost everywhere can leave uncountably many points on one side and none on the other. The [opening example](paper/paper.pdf#page=1) shows how three translations repair one such matching.
+A [matching](BorelEquidecomposition/Matching.lean#L21) that works almost everywhere can leave uncountably many points on one side and none on the other. The [opening example](paper/paper.pdf#page=2) shows how three translations repair one such matching.
 
 In general, the proof enlarges both exceptional sets using the same countable group of motions. It [compresses labelled copies](BorelEquidecomposition/Compression.lean#L389) of the resulting null set to build injections in both directions. A [Borel Schröder–Bernstein argument](BorelEquidecomposition/Bernstein.lean#L17) then gives a bijection using only finitely many motions.
 
@@ -53,14 +53,17 @@ The separate [manuscript checks](paper/README.md#reproducible-checks) run with `
 
 | Date | Version | Files |
 |---|---|---|
+| Dec 27, 2026 | **Hexagon edition** · [Section 8](paper/paper.pdf#page=20) traces the Euclidean proof in Lean | [PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex) |
 | Dec 26, 2026 | Lean verification of the Euclidean results | [Proof](https://github.com/VictorLiwentao/borel-equidecomposition/tree/c8603ea9315d59c14f3032aec49876f862b501d5) · [Verification](VERIFICATION.md) |
-| Dec 26, 2026 | **Revised unified paper** · preferred citation | [PDF](paper/paper.pdf) · [Source](paper/paper.tex) |
+| Dec 26, 2026 | Revised unified paper with the two-centre argument | [PDF](https://github.com/VictorLiwentao/borel-equidecomposition/blob/5870ea0c92bf1759ce175ba7f1306ac0f5af0fc3/paper/paper.pdf) · [LaTeX](https://github.com/VictorLiwentao/borel-equidecomposition/blob/5870ea0c92bf1759ce175ba7f1306ac0f5af0fc3/paper/paper.tex) |
 | Dec 26, 2026 | First unified manuscript | [PDF](https://github.com/VictorLiwentao/borel-equidecomposition/blob/a704dc3352a4070ec8475e6bebad913f87921790/paper/paper.pdf) · [Source](https://github.com/VictorLiwentao/borel-equidecomposition/blob/a704dc3352a4070ec8475e6bebad913f87921790/paper/paper.tex) |
 | Dec 26, 2026 | Five geometric actions | [PDF](five-actions/paper.pdf) · [Source](five-actions/paper.tex) · [Checks](five-actions/CHECKS.md) |
 | Dec 25, 2026 | Original Euclidean argument | [PDF](euclidean/paper.pdf) · [Source](euclidean/paper.tex) · [Notes](euclidean/README.md) |
 
 The earlier Euclidean and five-action drafts are preserved in the [original release](https://github.com/VictorLiwentao/borel-equidecomposition/tree/e58cc40e4c2999b66c08a79f0fc161db3cf1db31). The first research folders remain available in the math repository for the [Euclidean](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-equidecomposition) and [five-action](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/borel-five-actions) drafts.
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments and prepared the manuscript. OpenAI coding agents formalized the Euclidean results in Lean. `Challenge.lean`, `Solution.lean` and the metadata were written with Claude Code.
+## Contributions
+
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments and prepared the manuscript. OpenAI coding agents formalized the Euclidean results in Lean. `Challenge.lean`, `Solution.lean` and the metadata were written with Claude Code. OpenAI Codex helped revise the Hexagon edition.
 
 [Original problem record](euclidean/target.json) · [Research catalogue](https://github.com/VictorLiwentao/math) · [Apache 2.0](LICENSE)

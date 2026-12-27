@@ -2,7 +2,7 @@
 
 **Theorem 1.1 is formalized in both parts for every Euclidean dimension $d\ge 3$.** The proof includes the two analytic inputs, the conull matching, and the repair of the null sets. It also proves the Euclidean instances of Theorems A and B. The four other geometric actions in the paper lie outside this verification.
 
-[Manuscript](paper/paper.pdf) · [Lean library](BorelEquidecomposition.lean) · [Spectral gap proof](SPECTRAL-GAP.md) · [Audit](Audit.lean) · [Reproduce the checks](#reproduce-the-checks)
+[Manuscript](paper/paper.pdf) · [Section 8](paper/paper.tex#L1537) · [Lean library](BorelEquidecomposition.lean) · [Spectral gap proof](SPECTRAL-GAP.md) · [Audit](Audit.lean) · [Reproduce the checks](#reproduce-the-checks)
 
 ## What Lean proves
 
@@ -10,7 +10,7 @@
 |---|---|
 | The [original question](euclidean/target.json) in real three-space | [`Euclidean.borel_equidecomposition`](BorelEquidecomposition/SpectralGap.lean#L55) |
 | One finite list in dimension three for fixed outer and inner radii | [`Euclidean.uniform_borel_equidecomposition`](BorelEquidecomposition/SpectralGap.lean#L46) |
-| Both parts of [Theorem 1.1](paper/paper.tex#L83) for every $d\ge 3$ | [`Euclidean.equidecomposition`](BorelEquidecomposition/AllDimensions.lean#L52) |
+| Both parts of [Theorem 1.1](paper/paper.tex#L94) for every $d\ge 3$ | [`Euclidean.equidecomposition`](BorelEquidecomposition/AllDimensions.lean#L52) |
 | Classification with an arbitrary Borel target, Euclidean Theorem A | [`Euclidean.classification`](BorelEquidecomposition/AllDimensions.lean#L45) |
 | Uniformity with common compact region and common covering family, Euclidean Theorem B | [`Euclidean.uniform`](BorelEquidecomposition/AllDimensions.lean#L41) |
 

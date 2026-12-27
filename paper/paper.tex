@@ -1,12 +1,16 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amsthm}
+% All figures are typeset directly by pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.24in,textheight=8.96in,headheight=14pt,headsep=.22in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Borel equidecomposition and the absorption of null sets}}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Borel equidecomposition and the absorption of null sets},
+ pdfsubject={Descriptive set theory and geometric measure theory},pdfkeywords={Borel equidecomposition, measurable matching, spectral gap, invariant measures}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
 \newtheorem{theorem}{Theorem}[section]
@@ -26,48 +30,55 @@
 \usepackage{bookmark}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{etoolbox,needspace}
-\makeatletter
-\patchcmd{\@maketitle}{\topskip42\p@}{\topskip20\p@}{}{}
-
-\renewcommand{\@settitle}{%
-  \vbox{\centering\large\bfseries\@title\par}}
-\renewcommand{\@setauthors}{%
-  \vskip 5pt\relax
-  \begingroup\author@andify\authors
-  \vbox{\centering\normalsize\authors\par}\endgroup
-  \vskip 8pt\relax}
-\makeatother
+\usepackage{needspace,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Borel equidecomposition and the absorption of null sets}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
 \setlength{\parindent}{1.35em}
-\clubpenalty=5000
-\widowpenalty=5000
-\displaywidowpenalty=5000
-
-\setlength{\emergencystretch}{1.25em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.6em}
 \raggedbottom
-\subjclass[2020]{Primary 03E15, 28A05. Secondary 37A15, 43A07}
-\keywords{Borel equidecomposition, measurable matching, spectral gap, invariant measures}
-\title[Borel equidecomposition and the absorption of null sets]{Borel equidecomposition and the absorption of null sets}
-\author{Wentao Li}
-\author{ChatGPT (OpenAI)}
-\date{First draft December 25, 2026 \enspace$\cdot$\enspace Revised December 26, 2026}
+\newcommand{\proofsrc}{https://github.com/VictorLiwentao/borel-equidecomposition/blob/9bc2024af36f98ae0a11a8f547b7bdf17e768401}
+\newcommand{\leandecl}[2]{\href{\proofsrc/Solution.lean\#L#1}{\texttt{#2}}}
 \begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Borel equidecomposition\\[3pt]and the absorption of null sets\par}
+\vspace{10pt}
+{\large Wentao Li\par}
+\vspace{5pt}
+{\small First draft December 25, 2026 \enspace$\cdot$\enspace Revised December 27, 2026\par}
+\end{center}
+\vspace{3pt}
 \begin{abstract}
-In dimension $d\ge3$, any two bounded Borel sets with nonempty interior
-and equal Lebesgue measure are equidecomposable by orientation-preserving
-isometries with Borel pieces. We prove the corresponding classification
-for five geometric actions and obtain a uniform finite set of motions
-under a common covering condition. The main step is to move the part of
-a Borel null set in a compact region injectively into an arbitrary open
-ball. We do this by controlling the distance travelled in a Borel flow
-construction of Slutsky.
+\noindent
+In every dimension $d\ge 3$, two bounded Borel sets with nonempty
+interior and equal Lebesgue measure admit a finite Borel
+equidecomposition by orientation-preserving isometries. No regularity
+of the boundaries is required. A common outer radius and a positive
+lower bound on the inradii suffice to fix the list of allowed motions
+in advance. A matching defined almost everywhere can leave uncountably
+many points unmatched on just one side. We repair it by moving the
+exceptional points into an arbitrarily small ball. The key is to
+convert a bounded Borel flow into an injection while controlling the
+length of the words in the generators. The number of copies we can
+compress then grows exponentially with the number of rounds, while
+the number of grid cells needed to record their positions grows only
+polynomially. We also prove a classification under a finite covering
+condition for five geometric actions. The Euclidean results are formalized in Lean 4.
 \end{abstract}
-\maketitle
-\markboth{Wentao Li and ChatGPT (OpenAI)}{Borel equidecomposition and the absorption of null sets}
-
+\medskip
 \section{Introduction}\label{sec:intro}
 
 \subsection{The Euclidean problem}\label{sec:euclidean}
+Suppose a finite list of rigid motions matches two sets point for
+point except on a set of measure zero. Can one rearrange the matching
+on a null set to include every point, keeping the pieces Borel and
+using only finitely many additional motions?
+
 Let $A$ and $B$ be Borel subsets of $\R^d$. A \emph{Borel
 equidecomposition} of $A$ and $B$ consists of a finite partition of $A$
 into Borel sets $A_1,\ldots,A_n$ and motions $g_1,\ldots,g_n$ such that
@@ -89,7 +100,10 @@ depending only on $d,R,\rho$.
 \end{theorem}
 
 \noindent\textbf{Previous work.}
-For bounded Borel sets of equal positive measure whose boundaries have
+For sets with sufficiently small boundaries, translations already
+suffice. Grabowski, M\'ath\'e and Pikhurko \cite{GMPCircle} obtained
+measurable pieces in the circle-squaring problem. For bounded Borel
+sets of equal positive measure whose boundaries have
 upper Minkowski dimension less than $d$, Marks and Unger
 \cite[Theorem~1.2]{MU} obtained a Borel equidecomposition by translations
 alone. Their theorem applies, for example, to a ball and a cube of equal
@@ -159,8 +173,15 @@ equidecomposable if and only if $B\in\calC$ and $m(A)=m(B)$.
 \end{main}
 
 Grabowski, M\'ath\'e and Pikhurko \cite[Corollary~1.12]{GMP} proved the
-measurable version. The covering condition is preserved by
-equidecomposition. Indeed, if $A$ is a finite union of pieces moved
+measurable version. The covering condition excludes a genuine obstruction. Koide
+\cite{Koide} constructs compact nowhere dense sets of positive measure
+that are equidecomposable by translations with arbitrary pieces but
+admit no measurable replacement, even by invertible affine maps.
+A finite union of images of a compact nowhere dense set under
+homeomorphisms has empty interior. Neither member of such a pair
+belongs to $\calC$.
+
+The covering condition is preserved by equidecomposition. Indeed, if $A$ is a finite union of pieces moved
 into $B$, then $A$ is covered by finitely many translates of $B$.
 Moreover, once finitely many translates of $A$ cover a nonempty open
 set, finitely many cover any prescribed compact set, by transitivity
@@ -669,6 +690,27 @@ are Borel, and distinct arrivals have distinct descriptions even in
 the presence of loops or coincident images. Their ranks therefore give
 the required injection.
 
+For example, suppose $y\in E$ has $O(y)=3$ and $I(y)=2$, with
+both incoming units sent from $E$. Sending out three labels leaves
+$C-2$ at home. The new ranks are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Arrival at $y$ & Identifier before ranking & New label\\
+\midrule
+First moving unit & $(g_1,r_1)$ & $1$\\
+Second moving unit & $(g_2,r_2)$ & $2$\\
+Stationary units & $4,\ldots,C+1$ & $3,\ldots,C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Even if $g_1^{-1}y=g_2^{-1}y$, the first two rows remain distinct.
+The generator and the unit number recover the departing label at
+the source. If a source lies outside $E$, its unit is omitted before
+the ranks are assigned.
+
 For $b>C$ apply this operation to the first $C+1$ labels and shift the
 remaining labels down by one into the disjoint range $C+1,\ldots,b-1$.
 In $C$ steps this reduces $2C$ labels to $C$. Starting with $2^k$
@@ -680,7 +722,7 @@ step takes place in $K$. Recording the chosen moves requires only
 finitely many Borel tests.
 \end{proof}
 
-\Needspace{18\baselineskip}
+\Needspace{7\baselineskip}
 \section{Two centres and the Euclidean proof}\label{sec:centres}
 
 \subsection{A gap independent of the distance between the centres}
@@ -893,6 +935,11 @@ the same $z$. Integer translation invariance gives $z\in E$. Thus
                          (2^k C)E\preceq(c_k C)E .
 \]
 
+The two factors on the right have different origins. The flow
+leaves $C$ labels at a point, and folding records at most $c_k$ possible
+cubes. Discarding the cube index would lose injectivity. Retaining it
+costs only polynomial growth in the number of rounds.
+
 Choose $k$ so that $2^k>c_k$, possible because $c_k$ grows at most
 polynomially. Set $q=c_k C$. Restricting the source gives
 $(q+1)E\preceq qE$. Whenever $t>q$, use this injection on the first
@@ -902,6 +949,11 @@ all words and cube translations at each step range over fixed finite lists.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{absorb} for Euclidean space]
+The order of the choices is important. We first fix the output
+multiplicity $q$ at unit scale. We then choose a mesh small enough to
+fit $q$ cells in the target. Only now will we count the source cells.
+Lemma~\ref{fold} allows that count to be arbitrarily large.
+
 Fix the compact source $P$ and nonempty open target $U$. Choose
 $h>0$ so small that $U$ contains $q$ disjoint grid cubes $h(j+Q)$
 with $j\in\Z^d$. For example, inside a ball of radius $\rho$ take
@@ -934,7 +986,7 @@ In particular the dilation was used only to conjugate a finite set of
 motions. This proves Lemma~\ref{absorb} in case~\textup{(i)}, and hence
 Theorem~\ref{euclidean} by Section~\ref{sec:match}.
 
-\Needspace{16\baselineskip}
+\Needspace{7\baselineskip}
 \section{Packing the remaining labels}\label{sec:packing}
 
 The proof in Section~\ref{sec:grid} uses the same cube twice. We
@@ -1021,7 +1073,7 @@ of $r$. The estimate \eqref{eq:centres-speed} for words of length one
 gives $b=2$, so Proposition~\ref{pack} applies.
 \end{proof}
 
-\Needspace{24\baselineskip}
+\Needspace{7\baselineskip}
 \section{Small motions that displace singular measures}\label{sec:gap}
 
 For the three remaining applications of Proposition~\ref{pack}, we
@@ -1036,7 +1088,7 @@ and the Euclidean metric on the punctured plane. In each case $m$ is
 the invariant area measure. The matrix norm $\|\cdot\|_{\mathrm{HS}}$
 is the Hilbert--Schmidt norm.
 
-\Needspace{14\baselineskip}
+\Needspace{7\baselineskip}
 \begin{theorem}[Small motions]\label{thm:gap}
 Consider any of the three actions
 \[
@@ -1379,7 +1431,7 @@ The point displacement estimate follows from smoothness of each
 action on compact sets.
 \end{proof}
 
-\Needspace{13\baselineskip}
+\Needspace{7\baselineskip}
 \section{The torus for the affine plane}\label{sec:torus}
 
 In case~\textup{(iii)} the linear parts lie in the discrete group
@@ -1451,7 +1503,7 @@ line, since on the complement it acts as a translation of the real
 line by one. Their fixed lines are distinct, a contradiction.
 \end{proof}
 
-\Needspace{12\baselineskip}
+\Needspace{7\baselineskip}
 \begin{proof}[Proof of Lemma~\ref{absorb} for the affine plane]
 Apply Lemmas~\ref{torus} and \ref{compress} on the torus with
 $D=K=\T^2$. This fixes $C$ independently of the scale and allows
@@ -1482,13 +1534,209 @@ $F$ before choosing $Y$. This proves the assertion for the affine plane.
 This proves the last case of Lemma~\ref{absorb} and completes
 the proofs of Theorems~\ref{main} and~\ref{uniform}.
 
-\subsection*{Authorship and provenance}
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
-the arguments and prepared the manuscript. This paper incorporates
-the Euclidean argument of December 25, 2026 and the extension to five
-actions of December 26, 2026.
+\section{The Euclidean proof in Lean}\label{sec:lean}
+
+The formalization proves both assertions of Theorem~\ref{euclidean}
+and the Euclidean cases of Theorems~\ref{main} and~\ref{uniform}.
+The links below point to the four theorems in the namespace
+\texttt{EuclideanEquidecomposition} at a fixed revision.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{euclidean}, existence & \leandecl{64}{borel\_equidecomposition}\\
+Theorem~\ref{euclidean}, fixed radii & \leandecl{75}{common\_motions}\\
+Theorem~\ref{main}, action (i) & \leandecl{85}{classification}\\
+Theorem~\ref{uniform}, action (i) & \leandecl{95}{uniform\_motions}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In the \href{\proofsrc/Solution.lean\#L18}{definitions}, a motion
+is an affine isometry with determinant one on its linear part. A
+partition is indexed by the finite set of allowed motions. Its
+pieces and their images form disjoint unions equal to the two sets
+pointwise. Allowing empty pieces permits one list to serve many pairs.
+In both uniform statements the existential quantifier on that list
+precedes the universal quantifiers on $A$ and $B$. The
+\href{\proofsrc/BorelEquidecomposition/Explicit.lean\#L49}{expanded
+three-dimensional statement} deletes unused motions and numbers the
+nonempty pieces.
+
+\subsection{How the analytic inputs are proved}
+The formal proof derives both the conull matching and the displacement
+bound. It starts in dimension three. The
+\href{\proofsrc/SPECTRAL-GAP.md}{spherical gap argument} constructs a
+finite family of rotations working on every nonconstant polynomial
+layer in $L^2(\mathbb S^2)$. The uniformity in the degree is the
+essential point. Here is how it enters the argument.
+
+On the layer of degree $n+1$ and dimension $m\ge n+1$, let $r$ be
+the dimension of the spectral subspace for $[0.99,1]$ of the
+average of six fixed rotations, taken in inverse pairs. The
+\href{\proofsrc/BorelEquidecomposition/TraceRank.lean\#L110}{trace estimate}
+gives $r^4\le C(n+1)$ with $C$ independent of $n$. For an additional
+Haar rotation, the expected squared Hilbert--Schmidt norm of its
+compression to this subspace is $r^2/m$, by orthogonality of matrix
+coefficients. If a unit vector is moved by at most $1/100$ by each of the six
+rotations and the new one, its projection onto the subspace retains
+at least $0.99$ of its squared norm. Replacing both vectors in its
+correlation with the new rotation by the projected vectors costs at
+most $2/10$. The projected correlation exceeds $1/2$, forcing the
+squared Hilbert--Schmidt norm to exceed $1/4$. This event depends
+only on the rotation and the subspace, so it tests all unit vectors
+at once. The probability that
+four independent rotations all pass that threshold is therefore at most
+\[
+              (4r^2/m)^4\le 4^4 C^2/(n+1)^2 .
+\]
+This is summable. Almost surely the same four choices exclude almost
+invariance on every sufficiently high layer. Compactness of the unit
+sphere in each of the remaining layers supplies finitely many more
+rotations. The \href{\proofsrc/BorelEquidecomposition/SpectralGap.lean\#L17}{resulting
+gap} gives both inputs in dimension three.
+
+\subsection{Why expansion and displacement ascend separately}
+The induction from $d$ to $d+1$ illustrates a difference between
+volume and singular probabilities. For
+\href{\proofsrc/BorelEquidecomposition/CubeExpansion.lean\#L14}{expansion},
+take $P=[-1,1]^{d+1}$, put $M=|P|$ and let $E\subseteq P$ be Borel.
+Use lower-dimensional motions on the last $d$ coordinates and adjoin
+the identity and a quarter turn $g$ in the first two coordinates.
+Write $\delta$ for the increase in volume inside $P$ under the union
+of these images of $E$. Rounding each fibre to the nearer of the empty
+and full fibres gives a cylinder $C$ with $|E\triangle C|\le4\delta$
+by \href{\proofsrc/BorelEquidecomposition/FiberExpansion.lean}{fibre expansion}.
+The events $C$ and $g^{-1}C$ depend on different coordinates under
+normalized volume on $P$. Thus
+\[
+ \frac{|C|(M-|C|)}{M}=|C\setminus g^{-1}C|
+ \le 2|E\triangle C|+|gE\setminus E|\le9\delta .
+\]
+Since $t\mapsto t(M-t)$ is $M$-Lipschitz on $[0,M]$, we obtain
+$|E|(M-|E|)\le13M\delta$. This bound is uniform in $E$.
+
+For \href{\proofsrc/BorelEquidecomposition/ProductGap.lean\#L118}{displacement},
+a set of exceptional fibres of Lebesgue measure zero can carry the
+entire singular probability. Saturate a null carrier under the lifted
+motions. Fubini gives null sections away from a null set of first
+coordinates. If the regular part carries at least half the probability,
+use it. Otherwise a quarter turn puts the exceptional cylinder inside
+a set with null sections at \emph{every} height. Saturating these
+sections under the lower-dimensional motions preserves nullity.
+In the selected coordinate system, take a compact subset losing
+arbitrarily little of the retained mass. Strict divergence on a compact
+section persists for nearby sections. A finite choice of witnesses,
+depending only on the fixed coordinate, therefore suffices.
+The \href{\proofsrc/BorelEquidecomposition/ProductGapIntegral.lean}{integrated
+estimate} bounds the error from the discarded mass.
+
+\subsection{How the conull matching is obtained}
+Section~\ref{sec:match} uses the matching theorem of Lyons and
+Nazarov \cite{LN} in the form of \cite{GMP}. The formal proof constructs the matching from
+\eqref{eq:neighbours}. The issue is convergence. Rerouting along
+longer and longer paths can change the partner of a point infinitely
+often, even if the unmatched mass tends to zero.
+
+Write $a=m(A)$ and let $u$ be the unmatched source mass. From the
+unmatched sources, move forward along all allowed edges and backwards
+along matched edges. If the first $2k$ target layers miss the unmatched
+targets up to measure zero, \href{\proofsrc/BorelEquidecomposition/MatchGrowth.lean\#L66}{alternating
+growth} gives $2^k u\le a$. Expansion first increases the reached set
+and then, once it occupies more than half a side, decreases the
+unreached complement. If the first positive intersection occurs at
+layer $n+1$, one can gain mass $\delta>0$ by
+\href{\proofsrc/BorelEquidecomposition/Augment.lean\#L52}{rerouting}
+on source mass at most $(n+1)\delta$.
+
+Put $k=\lfloor n/2\rfloor$. Since $n+1\le 2(k+1)\le 4\cdot 2^{k/2}$ and
+$2^ku\le a$, the cost satisfies
+\[
+ (n+1)\delta\le 4\sqrt{a/u}\,\delta
+      \le 8\sqrt a\big(\sqrt u-\sqrt{u-\delta}\big).
+\]
+For the numerical bound, $k+1\le 2\cdot
+2^{k/2}$ holds for $k=0,1,2$ and follows by induction thereafter
+since $(k+2)/(k+1)\le4/3<\sqrt 2$ for $k\ge2$. The formal proof uses the weaker constant $100$ in place of $8$.
+
+We compare matchings whose domains increase up to null sets and
+charge each edit to the drop in $100\sqrt{au}$. These drops telescope.
+The union of all later edit sets has measure tending to zero with
+the starting stage. Thus almost every source changes partner only
+finitely often. The \href{\proofsrc/BorelEquidecomposition/MatchLimit.lean\#L129}{eventual
+matching} is Borel off a Borel null set. To ensure that the limiting loss vanishes, at
+stage $j$ choose a matching within $2^{-j}$ of the infimum of the
+losses attainable from the present matching under this cost bound.
+The bound passes to the limit and is transitive by the triangle
+inequality for the measure of disagreement. A further improvement
+of the limit would therefore have been attainable at every earlier
+stage, contradicting these choices. The
+\href{\proofsrc/BorelEquidecomposition/MatchEnd.lean\#L61}{minimality
+argument} now rules out positive loss.
+
+\subsection{From labels to pieces}
+The code uses a finite cover by overlapping balls in the folding
+argument of Section~\ref{sec:grid}. Assign a point to the first ball
+containing it. Once that index is retained alongside the flow label,
+the inverse motion recovers the point. This implements exactly the
+information retained by the half-open cube index in the written proof.
+The following links locate the steps where the type of object changes.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Output of the formal construction\\
+\midrule
+\href{\proofsrc/BorelEquidecomposition/Threshold.lean\#L554}{Lemma~\ref{local}}
+ & A bounded field with pointwise divergence\\
+\href{\proofsrc/BorelEquidecomposition/Compression.lean\#L389}{Lemma~\ref{compress}}
+ & An injection on labelled copies with controlled length\\
+\href{\proofsrc/BorelEquidecomposition/Folding.lean\#L205}{Lemma~\ref{fold}}
+ & A fixed output multiplicity\\
+\href{\proofsrc/BorelEquidecomposition/Absorption.lean\#L57}{Lemma~\ref{absorb}}
+ & An injection into a prescribed open set\\
+\href{\proofsrc/BorelEquidecomposition/Repair.lean\#L123}{Proposition~\ref{repair}}
+ & An exact partition with Borel pieces\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Scope of verification}
+At \href{\proofsrc/verify.sh}{revision \texttt{9bc2024af36f}}, the project
+uses Lean~4.35.0 and Mathlib revision
+\texttt{56a005855ea1}. Its \href{\proofsrc/VERIFICATION.md}{verification
+guide} records kernel replay of the library, the axiom audit and the
+Nanoda check of exported dependencies. The allowed axioms are
+propositional extensionality, classical choice and quotient soundness.
+The
+\href{\proofsrc/BorelEquidecomposition/Matching.lean\#L21}{matching
+theorem} is included in the checked library. The applications to actions
+(ii)--(v) in Sections~\ref{sec:packing}--\ref{sec:torus} are written
+arguments outside the formalized claims.
+
+To reproduce the library checks from the project root, run
+\texttt{lake exe cache get} followed by \texttt{bash verify.sh}.
+To check the public statements and their dependencies, run
+\texttt{lake build Solution} followed by
+\href{\proofsrc/verification/Compared.lean}{\texttt{lake env lean verification/Compared.lean}}.
+The separate file \texttt{Challenge.lean} specifies the targets.
+The proof imports the library directly.
+
+\Needspace{9\baselineskip}
+\section*{Contributions and provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the
+arguments and drafted the manuscript. OpenAI coding agents formalized
+the Euclidean results. Claude Code (Claude Opus 5.6) prepared the
+standalone statements, their proofs from the library, and an additional
+audit. OpenAI Codex helped revise this edition. The December 25 draft
+treated Euclidean space. The December 26 revision extended the
+argument to five actions.
 
 \begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
 \raggedright
 \bibitem{BBW}
 A. Bernshteyn, M. Bowen and F. Weilacher.
@@ -1523,6 +1771,17 @@ Measurable equidecompositions for group actions with an expansion property.
 See \href{https://arxiv.org/pdf/1601.02958v6}{arXiv:1601.02958v6},
 Example~1.9 and \S9, pp.~7 and 51.
 
+\bibitem{GMPCircle}
+{\L}. Grabowski, A. M\'ath\'e and O. Pikhurko.
+Measurable circle squaring.
+\emph{Ann. of Math.} (2) \textbf{185} (2017), 671--710.
+\href{https://doi.org/10.4007/annals.2017.185.2.6}{doi:10.4007/annals.2017.185.2.6}.
+\href{https://arxiv.org/abs/1501.06122}{arXiv:1501.06122}.
+
+\bibitem{Koide}
+A. Koide. A counterexample to Gardner's measurable equidecomposition conjecture.
+\href{https://hexagonmath.org/abs/2612.08984v1}{Hexagon 2612.08984v1} (2026).
+
 \bibitem{Lac}
 M. Laczkovich. Equidecomposability of Jordan domains under groups of isometries.
 \emph{Fund. Math.} \textbf{177} (2003), 151--173.
@@ -1532,6 +1791,7 @@ M. Laczkovich. Equidecomposability of Jordan domains under groups of isometries.
 R. Lyons and F. Nazarov. Perfect matchings as IID factors on
 non-amenable groups. \emph{European J. Combin.} \textbf{32}
 (2011), 1115--1125.
+\href{https://doi.org/10.1016/j.ejc.2011.03.008}{doi:10.1016/j.ejc.2011.03.008}.
 \href{https://arxiv.org/pdf/0911.0092v3}{arXiv:0911.0092v3}, Remark~2.6.
 
 \bibitem{Mar}

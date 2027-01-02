@@ -16,7 +16,9 @@ project:
     whose copies under T cover K. Finally, call a set admissible if its closure is compact and
     finitely many copies of it under motions cover a nonempty open set. An admissible Borel set
     A is equidecomposable with a Borel set B exactly when B is admissible and has the same
-    volume as A. The proof shows existence and gives no bound for the number of pieces. Rigid
+    volume as A. In the two uniform results, the finite set of motions is chosen before the two
+    sets and each motion moves at most one piece. So its size bounds the number of pieces for
+    all pairs covered by the result. The theorems give no explicit value for this bound. Rigid
     motions of the plane are not covered.
   authors: [Wentao Li]
   responsible_maintainers: [Wentao Li]
@@ -28,14 +30,14 @@ classification:
 
 sources:
   - title: "Borel equidecomposition and the absorption of null sets"
-    authors: [Wentao Li, ChatGPT (OpenAI)]
+    authors: [Wentao Li]
     type: paper
     relationship: formalizes
-    location: https://github.com/VictorLiwentao/borel-equidecomposition/blob/2fbfe749f331154be07af3f26158b693506978ef/paper/paper.pdf
+    location: https://github.com/VictorLiwentao/borel-equidecomposition/blob/14eb4aae76d837de3a92252c6b0d444dac643bcc/paper/paper.pdf
     author_endorsement: participated
     note: >-
-      Unrefereed manuscript of December 26, 2026. Theorem 1.1 and the Euclidean cases of
-      Theorems A and B state the results compared here.
+      Unrefereed manuscript, first draft of December 25, 2026, revised December 27, 2026.
+      Theorem 1.1 and the Euclidean cases of Theorems A and B state the results compared here.
   - title: "Measurable equidecompositions for group actions with an expansion property"
     authors: [Łukasz Grabowski, András Máthé, Oleg Pikhurko]
     type: paper
@@ -105,8 +107,10 @@ status:
     B of the manuscript. The library proves the spectral gap on the two-sphere, the matching
     theorem and the repair of null sets, and assumes none of them. The manuscript also treats
     spheres, the affine plane, the punctured plane and hyperbolic spaces. Those cases are not
-    formalized. The theorems say nothing about rigid motions of the plane. The pieces are shown
-    to exist, with no algorithm and no bound for their number.
+    formalized. The theorems say nothing about rigid motions of the plane. Once the two radii in
+    common_motions, or the set K and the set T in uniform_motions, are fixed, one finite set of
+    motions works for all eligible pairs, and its size is a uniform bound for the number of
+    pieces. No theorem gives an explicit numerical bound or an algorithm.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -127,8 +131,8 @@ automation:
         Wentao Li requested a package for the Palomar Registry. The agent wrote Challenge.lean,
         Solution.lean, the audit of all project declarations and this metadata.
   notes: >-
-    The manuscript credits Wentao Li and ChatGPT (OpenAI). AI agents wrote the proofs and the
-    Lean code at the request of Wentao Li.
+    The manuscript lists Wentao Li as its author and describes the AI contributions. AI systems
+    developed the proofs and wrote the Lean code at the request of Wentao Li.
 
 fidelity:
   divergences: >-
